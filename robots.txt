@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://igniteclub.novoraft.com/sitemap.xml
