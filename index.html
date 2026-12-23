@@ -1,440 +1,705 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ignite Club - Free Calorie, Macro & Workout Tracker</title>
-  <meta name="description" content="Free calorie, macro, micronutrient and workout tracking with Indian foods, familiar portions and optional Coach Novo AI. No account required." />
+  <title>Ignite Club — Track Every Rep &amp; Meal. Run Your Entire Gym Free.</title>
+  <meta name="description" content="Free calorie, macro, micronutrient, and workout tracking with Indian &amp; global foods, Coach Novo AI, plus a free Gym Admin portal, Coach Portal, live check-in passes, and public gym websites." />
   <link rel="canonical" href="https://igniteclub.novoraft.com/" />
-  <meta name="theme-color" content="#e11d2a" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Ignite Club - Free Calorie, Macro & Workout Tracker" />
-  <meta property="og:description" content="Track nutrition, micronutrients and gym workouts without creating an account. Optional Coach Novo AI works only after consent." />
+  <meta name="theme-color" content="#0a0a0b" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ignite Club" />
+  <meta property="og:title" content="Ignite Club — Fitness Tracker, AI Coach &amp; Free Gym Platform" />
+  <meta property="og:description" content="One platform for solo athletes, coaches, and gym owners. Web, iOS, and Android. Free for gyms with 0% platform cut." />
   <meta property="og:url" content="https://igniteclub.novoraft.com/" />
-  <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ignite Club","applicationCategory":"HealthApplication","operatingSystem":"Android, iOS","url":"https://igniteclub.novoraft.com/","description":"Free calorie, macro, micronutrient and workout tracking with Indian foods, familiar portions and optional consent-based AI coaching.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":["https://play.google.com/store/apps/details?id=com.igniteclub.fitness","https://apps.apple.com/app/id6786595576"]}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ignite Club","applicationCategory":"HealthApplication","operatingSystem":"Web, Android, iOS","url":"https://igniteclub.novoraft.com/","description":"Calorie, macro, micronutrient and workout tracking with Indian and global foods, consent-based Coach Novo AI, Coach Portal, and free Gym Admin software with live passes and public gym websites.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":["https://app.igniteclub.novoraft.com/","https://play.google.com/store/apps/details?id=com.igniteclub.fitness","https://apps.apple.com/app/id6786595576"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use Ignite Club without joining a gym?","acceptedAnswer":{"@type":"Answer","text":"Yes. Solo athletes get full calorie, macro, micronutrient, hydration, body weight, workout logging, and optional Coach Novo AI with zero gym required."}},{"@type":"Question","name":"Is Ignite Club really free for gym owners?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gym Admin, Coach Portal, member management, Live Pass check-ins, 1-day trial passes, churn scoring, daily briefs, and your public gym website are free. On optional online renewals, 100% of your plan fee goes to your gym."}},{"@type":"Question","name":"Can gyms or coaches see my personal logs without permission?","acceptedAnswer":{"@type":"Answer","text":"No. Sharing for Workouts, Nutrition, Water, and Body Weight is OFF by default. You choose per gym what to share — including whether to share activity logged before you joined. Coaches never see member fees or payments."}},{"@type":"Question","name":"Does Coach Novo read my logs automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Coach Novo stays off until you accept the in-app consent prompt. When used, your message and a compact relevant summary are processed via our proxy using Google Gemini without sending your name or email."}}]}</script>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("ignite-site-theme");
+        if (t === "light") document.documentElement.classList.add("light");
+      } catch(e){}
+    })();
   </script>
-
   <style>
     :root {
-      --red: #e11d2a;
-      --red-dark: #b3121d;
-      --red-soft: #ff5a63;
-      --ink: #16181d;
-      --muted: #667085;
-      --line: #ececf0;
+      --bg: #0a0a0b;
+      --surface: #131316;
+      --surface-2: #1b1b20;
+      --fg: #f6f4f0;
+      --muted: #aba9a4;
+      --subtle: #83817c;
+      --border: #24242a;
+      --primary: #c6431d;
+      --primary-hover: #d34c24;
+      --ember: #e2542c;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --info: #60a5fa;
+      --radius: 16px;
+      --header-bg: rgba(10, 10, 11, 0.88);
+    }
+    html.light {
       --bg: #ffffff;
-      --bg-soft: #fff5f5;
-      --radius: 20px;
-      --shadow: 0 20px 45px -20px rgba(225, 29, 42, 0.35);
-      --shadow-soft: 0 12px 30px -18px rgba(16, 24, 40, 0.25);
+      --surface: #ffffff;
+      --surface-2: #f4f4f2;
+      --fg: #0a0a0a;
+      --muted: #5c5c5c;
+      --subtle: #767676;
+      --border: #e7e6e3;
+      --primary: #c6431d;
+      --primary-hover: #ad3817;
+      --ember: #b83a16;
+      --success: #16a34a;
+      --warning: #d97706;
+      --info: #2563eb;
+      --header-bg: rgba(255, 255, 255, 0.9);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--fg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
-    h1, h2, h3 { overflow-wrap: break-word; }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     /* Header */
     header {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
       backdrop-filter: saturate(180%) blur(12px);
-      background: rgba(255,255,255,0.82);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
+      gap: 12px; height: 64px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-    .logo {
-      width: 42px; height: 42px; border-radius: 13px;
-      background: linear-gradient(135deg, var(--red), var(--red-soft));
-      display: grid; place-items: center; font-size: 22px;
-      box-shadow: var(--shadow);
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 17px; letter-spacing: -0.02em; flex-shrink: 0;
     }
-    .nav-links { display: flex; align-items: center; gap: 28px; }
-    .nav-links a { color: var(--muted); font-size: 15px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--ink); }
-    .nav-cta {
-      background: var(--red); color: #fff !important; padding: 9px 18px;
-      border-radius: 999px; font-weight: 700; box-shadow: var(--shadow);
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center;
     }
-    @media (max-width: 720px) { .nav-links a:not(.nav-cta) { display: none; } }
+    .nav-links {
+      display: flex; align-items: center; gap: 22px;
+      font-size: 14px; font-weight: 500; color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .theme-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--surface-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 20px; border-radius: 12px;
+      font-size: 14px; font-weight: 650; border: 1px solid transparent;
+      cursor: pointer; transition: transform .15s, background .15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface); color: var(--fg); border-color: var(--border); }
+    .btn-outline:hover { background: var(--surface-2); }
+    @media (max-width: 860px) { .nav-links { display: none; } }
+    @media (max-width: 460px) { .theme-label { display: none; } .nav-actions .btn-sm { padding: 0 11px; font-size: 12px; } }
 
     /* Hero */
     .hero {
-      position: relative; overflow: hidden;
-      background:
-        radial-gradient(900px 500px at 85% -10%, #ffe3e4 0%, rgba(255,255,255,0) 60%),
-        radial-gradient(700px 500px at 0% 110%, #fff0f0 0%, rgba(255,255,255,0) 55%);
+      padding: 64px 0 56px;
+      background: radial-gradient(760px 420px at 84% 8%, rgba(226,84,44,0.16), transparent 60%);
     }
     .hero-grid {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
-      padding: 84px 0 72px;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
     }
     .hero-grid > div { min-width: 0; }
-    .novo-grid > div { min-width: 0; }
-    .phone { max-width: 100%; }
-    .pill {
+    .eyebrow-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--bg-soft); color: var(--red-dark);
-      border: 1px solid #ffd7d9; padding: 7px 14px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; margin-bottom: 22px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12px; font-weight: 600; color: var(--muted);
     }
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 62px); line-height: 1.04; letter-spacing: -0.03em;
-      margin-bottom: 20px;
+    .dot-ember { width: 8px; height: 8px; border-radius: 999px; background: #e2542c; flex-shrink: 0; }
+    .dot-green { width: 8px; height: 8px; border-radius: 999px; background: #22c55e; flex-shrink: 0; }
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(34px, 5.4vw, 56px);
+      line-height: 1.06; letter-spacing: -0.035em; font-weight: 850;
     }
-    .hero h1 .accent {
-      background: linear-gradient(120deg, var(--red), var(--red-soft));
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    .hero-lead {
+      margin-top: 18px; font-size: 17px; color: var(--muted); max-width: 560px;
     }
-    .hero p.lead { font-size: 19px; color: var(--muted); max-width: 540px; margin-bottom: 32px; }
+    .cta-row {
+      margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .store-links {
+      margin-top: 18px; display: flex; flex-wrap: wrap; gap: 16px;
+      font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .store-links a { border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .store-links a:hover { color: var(--fg); border-color: var(--ember); }
 
-    .store-badges { display: flex; flex-wrap: wrap; gap: 14px; }
-    .store-btn {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 14px;
-      transition: transform .15s ease, box-shadow .2s ease;
-      box-shadow: var(--shadow-soft);
+    /* Anchored Dark Ember Preview Card (always crisp in BOTH All Black & Clean white) */
+    .preview-shell {
+      border: 1px solid var(--border); border-radius: 22px;
+      background: var(--surface); padding: 14px;
     }
-    .store-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -16px rgba(16,24,40,.5); }
-    .store-btn svg { width: 26px; height: 26px; flex: none; }
-    .store-btn .st { display: flex; flex-direction: column; line-height: 1.15; }
-    .store-btn .st small { font-size: 11px; opacity: .8; font-weight: 500; }
-    .store-btn .st b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-
-    .hero-note { margin-top: 18px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
-    .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
-
-    /* Phone mockup */
-    .phone-col { display: grid; place-items: center; }
-    .phone {
-      width: 300px; height: 610px; border-radius: 46px;
-      background: #0e0f13; padding: 12px;
-      box-shadow: 0 40px 80px -30px rgba(225,29,42,.45), 0 10px 30px -10px rgba(0,0,0,.3);
-      position: relative;
+    .preview-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: var(--surface-2); padding: 4px; border-radius: 12px; margin-bottom: 12px;
     }
-    .phone::after {
-      content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
-      width: 120px; height: 26px; background: #0e0f13; border-radius: 0 0 16px 16px; z-index: 3;
+    .preview-tab {
+      border: 0; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 650; padding: 8px 6px; border-radius: 9px;
+      cursor: pointer; transition: background .15s, color .15s;
     }
-    .screen {
-      width: 100%; height: 100%; border-radius: 36px; overflow: hidden;
-      background: linear-gradient(180deg, #fff, #fff5f5);
-      display: flex; flex-direction: column;
+    .preview-tab.active { background: var(--surface); color: var(--fg); }
+    .ember-hero {
+      background: radial-gradient(ellipse at 88% 12%, rgba(226,84,44,0.24), transparent 58%), #111114;
+      color: #f6f4f0; border: 1px solid #26262c; border-radius: 18px; padding: 20px;
     }
-    .app-top {
-      background: linear-gradient(135deg, var(--red), var(--red-soft));
-      color: #fff; padding: 46px 20px 22px; }
-    .app-top .coach { display: flex; align-items: center; gap: 10px; }
-    .coach-avatar { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.2); display: grid; place-items: center; font-size: 20px; }
-    .app-top h4 { font-size: 17px; font-weight: 800; }
-    .app-top small { opacity: .85; font-size: 12px; }
-    .chat { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
-    .bubble { max-width: 82%; padding: 11px 14px; border-radius: 16px; font-size: 13px; line-height: 1.45; box-shadow: var(--shadow-soft); }
-    .bubble.coach { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 5px; }
-    .bubble.me { align-self: flex-end; background: var(--red); color: #fff; border-bottom-right-radius: 5px; }
-    .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 4px; }
-    .metric { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 9px; text-align: center; }
-    .metric b { display: block; font-size: 15px; color: var(--red-dark); }
-    .metric small { font-size: 10px; color: var(--muted); }
+    .mock-pane { display: none; }
+    .mock-pane.active { display: block; }
+    .mock-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.08em;
+      color: #aba9a4;
+    }
+    .mock-kcal { font-size: 38px; font-weight: 850; letter-spacing: -0.03em; line-height: 1; margin-top: 12px; color: #f6f4f0; }
+    .mock-sub { font-size: 12px; color: #aba9a4; margin-left: 6px; font-weight: 500; }
+    .bar-bg { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 14px; }
+    .bar-fill { height: 100%; border-radius: 999px; background: #e2542c; }
+    .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .macro-lbl { font-size: 10px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: #aba9a4; }
+    .macro-val { font-size: 12px; font-weight: 700; color: #f6f4f0; margin-top: 2px; }
+    .macro-val span { color: #83817c; font-weight: 400; }
+    .mock-card {
+      margin-top: 12px; border: 1px solid #26262c; background: rgba(255,255,255,0.03);
+      border-radius: 12px; padding: 12px; font-size: 12px; color: #f6f4f0;
+    }
+    .mock-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid #222228; font-size: 12px;
+    }
+    .mock-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .mock-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+    }
+    .badge-ember { background: rgba(226,84,44,0.18); color: #f29a80; }
+    .badge-green { background: rgba(34,197,94,0.16); color: #86efac; }
+    .badge-amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .mock-cta {
+      margin-top: 14px; display: flex; align-items: center; justify-content: center;
+      height: 40px; border-radius: 10px; background: #c6431d; color: #fff;
+      font-size: 13px; font-weight: 650;
+    }
+    .mock-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .mock-kpi {
+      border: 1px solid #26262c; background: #16161a; border-radius: 12px; padding: 12px;
+    }
+    .mock-kpi .k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #aba9a4; }
+    .mock-kpi .v { font-size: 22px; font-weight: 850; color: #f6f4f0; margin-top: 2px; }
+    .mock-kpi .s { font-size: 11px; color: #83817c; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .mini-chip {
+      padding: 4px 9px; border-radius: 999px; font-size: 11px;
+      background: #1b1b20; border: 1px solid #2b2b33; color: #d6d3cd;
+    }
 
     /* Sections */
-    section.block { padding: 88px 0; }
-    .eyebrow { color: var(--red); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-    .section-head { max-width: 680px; margin: 0 auto 52px; text-align: center; }
-    .section-head h2 { font-size: clamp(28px, 4.5vw, 42px); letter-spacing: -0.02em; margin: 12px 0 14px; }
-    .section-head p { color: var(--muted); font-size: 18px; }
-
-    /* Coach Novo feature */
-    .novo { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .novo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-    .novo-grid h2 { font-size: clamp(28px, 4.5vw, 44px); letter-spacing: -0.02em; margin: 14px 0 18px; }
-    .novo-grid p { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
-    .checks { list-style: none; display: grid; gap: 14px; }
-    .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
-    .check { width: 24px; height: 24px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 13px; flex: none; margin-top: 1px; }
-    .novo-card {
-      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px; box-shadow: var(--shadow-soft);
+    section.block { padding: 64px 0; border-top: 1px solid var(--border); }
+    .sec-eyebrow {
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
+      color: var(--ember);
     }
-    .novo-card .q { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-    .novo-card .a { font-size: 15px; line-height: 1.6; }
-    .novo-card .a strong { color: var(--red-dark); }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .tag { background: var(--bg-soft); color: var(--red-dark); border: 1px solid #ffd7d9; font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
-
-    /* Features grid */
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .feature {
-      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 30px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s;
+    h2 {
+      margin-top: 8px; font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.12; letter-spacing: -0.028em; font-weight: 850;
     }
-    .feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); border-color: #ffd7d9; }
-    .feature .ic { width: 52px; height: 52px; border-radius: 15px; background: var(--bg-soft); display: grid; place-items: center; font-size: 26px; margin-bottom: 16px; }
-    .feature h3 { font-size: 19px; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .feature p { color: var(--muted); font-size: 15px; }
+    .sec-sub { margin-top: 10px; color: var(--muted); max-width: 640px; font-size: 15px; }
 
-    /* Steps */
-    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
-    .step { text-align: center; padding: 10px; }
-    .step .n { width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--red), var(--red-soft)); color: #fff;
-      display: grid; place-items: center; font-size: 22px; font-weight: 800; box-shadow: var(--shadow); }
-    .step h3 { font-size: 18px; margin-bottom: 6px; }
-    .step p { color: var(--muted); font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
+    .card {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: var(--radius); padding: 22px; min-width: 0;
+    }
+    .card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; margin-top: 10px; }
+    .card p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+    .card ul { margin-top: 14px; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--muted); }
+    .card li { display: flex; align-items: flex-start; gap: 8px; }
+    .card li::before { content: "•"; color: var(--ember); font-weight: 900; line-height: 1.4; }
+    .role-tag {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      background: var(--surface-2); color: var(--fg); border: 1px solid var(--border);
+    }
+    .card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--ember);
+    }
 
-    /* CTA */
-    .cta-band { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; border-radius: 28px; padding: 60px 40px; text-align: center; box-shadow: var(--shadow); }
-    .cta-band h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; margin-bottom: 12px; }
-    .cta-band p { opacity: .92; font-size: 18px; max-width: 540px; margin: 0 auto 28px; }
-    .cta-band .store-btn { background: #fff; color: var(--ink); }
-    .cta-band .store-badges { justify-content: center; }
+    /* Trust Strip */
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+    .trust-item {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 14px; padding: 18px;
+    }
+    .trust-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .trust-item span { font-size: 13px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+    details.faq {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 14px; padding: 16px 20px;
+    }
+    details.faq summary {
+      list-style: none; cursor: pointer; font-weight: 700; font-size: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: "+"; color: var(--ember); font-size: 20px; font-weight: 600; flex-shrink: 0; }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p { margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 780px; }
+
+    /* Final CTA */
+    .final-cta {
+      border-radius: 22px; padding: 40px 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .final-cta h2 { margin-top: 0; color: #f6f4f0; font-size: clamp(24px, 3vw, 34px); }
+    .final-cta p { margin-top: 8px; color: #aba9a4; font-size: 15px; max-width: 540px; }
 
     /* Footer */
-    footer { border-top: 1px solid var(--line); padding: 44px 0; margin-top: 8px; }
-    .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: 14px; }
-    .foot a { color: var(--muted); }
-    .foot a:hover { color: var(--red); }
-    .foot-links { display: flex; gap: 22px; }
-
-    @media (max-width: 900px) {
-      .hero-grid, .novo-grid { grid-template-columns: 1fr; }
-      .phone-col { order: -1; }
-      .features, .steps { grid-template-columns: 1fr; }
-      section.block { padding: 64px 0; }
-      .hero-grid { padding: 56px 0 48px; }
-      .hero h1 { font-size: clamp(30px, 8vw, 40px); }
+    footer {
+      border-top: 1px solid var(--border); padding: 40px 0 56px;
+      font-size: 13px; color: var(--muted);
     }
-    @media (min-width: 560px) and (max-width: 900px) {
-      .features, .steps { grid-template-columns: 1fr 1fr; }
+    .foot-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px;
+    }
+    .foot-grid h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg); margin-bottom: 10px; }
+    .foot-grid ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .foot-grid a:hover { color: var(--fg); }
+    .foot-bottom {
+      margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .foot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 40px 0 44px; }
+      section.block { padding: 48px 0; }
+      .grid-2, .trust-grid, .foot-grid { grid-template-columns: 1fr; }
+      .final-cta { padding: 28px 20px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top">
-        <span class="logo">&#128293;</span>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5-2.5 5-2.5 8a4.5 4.5 0 0 0 9 0c0-2-1-4-2.5-5.5C15 8 13.5 9 12 3Z"/><path d="M12 12c-1 1-1.5 2-1.5 3a2.5 2.5 0 0 0 5 0c0-1.5-1-2.5-3.5-3Z"/></svg>
+        </span>
         <span>Ignite Club</span>
       </a>
-      <nav class="nav-links">
-        <a href="#coach">Coach Novo</a>
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="nav-cta" href="#download">Download</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#roles">Platform</a>
+        <a href="#gyms">For Gyms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://app.igniteclub.novoraft.com/gyms/">Gym Directory</a>
+        <a href="/support.html">Support</a>
       </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+          <span id="themeIcon">☀</span>
+          <span class="theme-label" id="themeText">Clean white</span>
+        </button>
+        <a class="btn btn-sm btn-primary" href="https://app.igniteclub.novoraft.com/">Open App</a>
+      </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="pill">&#128293; Meet Coach Novo, your AI fitness coach</span>
-        <h1>Free <span class="accent">calorie, macro and workout tracking</span>, no account required.</h1>
-        <p class="lead">Log Indian and global foods, macros, micronutrients and gym sessions in one app. Optional Coach Novo uses the fitness context you consent to share for practical next steps.</p>
-
-        <div class="store-badges" id="download">
-          <a class="store-btn" href="https://apps.apple.com/app/id6786595576" target="_blank" rel="noopener" aria-label="Download on the App Store">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 2.98-.83.93-2.17 1.65-3.29 1.56-.14-1.1.42-2.27 1.06-2.99.72-.82 2.02-1.44 3.15-1.55.03.16.2 0 .2 0zM20.9 17.02c-.55 1.27-.81 1.84-1.52 2.97-.99 1.57-2.38 3.53-4.1 3.54-1.53.02-1.92-.99-4-.98-2.08.01-2.51.99-4.04.98-1.72-.01-3.04-1.77-4.03-3.34C-.29 16.6-.53 11.3 1.62 8.42 2.99 6.6 4.94 5.5 6.86 5.5c1.9 0 3.09 1 4.66 1 1.52 0 2.45-1 4.65-1 1.72 0 3.55.94 4.85 2.56-4.26 2.33-3.57 8.4.88 8.96z"/></svg>
-            <span class="st"><small>Download on the</small><b>App Store</b></span>
-          </a>
-          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-            <svg viewBox="0 0 24 24"><path fill="#00d2ff" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1L13.3 12v-.2L3.7 1.7l-.1.1z"/><path fill="#ffce00" d="M16.6 15.3 13.3 12v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path fill="#ff3a44" d="M16.7 15.2 13.3 11.9 3.6 21.7c.4.4 1 .4 1.7.1l11.4-6.6"/><path fill="#00e676" d="M16.7 8.7 5.3 2.2C4.6 1.8 4 1.9 3.6 2.3l9.7 9.6 3.4-3.2z"/></svg>
-            <span class="st"><small>Get it on</small><b>Google Play</b></span>
-          </a>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span class="dot-ember" aria-hidden="true"></span>
+            Web · iOS · Android · Free for Members, Coaches &amp; Gyms
+          </div>
+          <h1>Track every rep &amp; meal. Run your entire gym on one platform.</h1>
+          <p class="hero-lead">
+            A calm, high-contrast fitness tracker for Indian and global meals, 910+ exercises, and optional Coach Novo AI — connected to a free Gym Admin portal, Coach Copilot, live check-in passes, and your gym’s own public website.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://app.igniteclub.novoraft.com/">Open Web App →</a>
+            <a class="btn btn-outline" href="https://app.igniteclub.novoraft.com/admin/">Enroll Your Gym Free</a>
+          </div>
+          <div class="store-links">
+            <a href="https://apps.apple.com/app/id6786595576">Download on App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness">Get it on Google Play</a>
+            <a href="https://app.igniteclub.novoraft.com/gyms/">Browse nearby gyms</a>
+          </div>
         </div>
 
-        <div class="hero-note">
-          <span><span class="dot"></span> Free to download</span>
-          <span><span class="dot"></span> No account required</span>
-          <span><span class="dot"></span> Optional AI, only after consent</span>
-        </div>
-      </div>
+        <div class="preview-shell" aria-label="Interactive Ignite Club preview">
+          <div class="preview-tabs" role="tablist">
+            <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-tab="member">Member Today</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-tab="coach">Coach Portal</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-tab="admin">Gym Front Desk</button>
+          </div>
 
-      <div class="phone-col">
-        <div class="phone">
-          <div class="screen">
-            <div class="app-top">
-              <div class="coach">
-                <div class="coach-avatar">&#129354;</div>
+          <div class="ember-hero">
+            <!-- Member Tab -->
+            <div class="mock-pane active" data-pane="member">
+              <div class="mock-top">
+                <span>Today · Good morning, Rahul</span>
+                <span class="mock-badge badge-ember">12-day streak</span>
+              </div>
+              <div class="mock-kcal num">1,240<span class="mock-sub">of 1,840 kcal eaten</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:67%"></div></div>
+              <div class="macros num">
                 <div>
-                  <h4>Coach Novo</h4>
-                  <small>Your AI fitness coach</small>
+                  <div class="macro-lbl">Protein</div>
+                  <div class="macro-val">62 <span>/ 130 g</span></div>
+                  <div class="bar-bg" style="margin-top:6px"><div class="bar-fill" style="width:48%;background:#60a5fa"></div></div>
+                </div>
+                <div>
+                  <div class="macro-lbl">Carbs</div>
+                  <div class="macro-val">148 <span>/ 180 g</span></div>
+                  <div class="bar-bg" style="margin-top:6px"><div class="bar-fill" style="width:82%;background:#22c55e"></div></div>
+                </div>
+                <div>
+                  <div class="macro-lbl">Fat</div>
+                  <div class="macro-val">38 <span>/ 55 g</span></div>
+                  <div class="bar-bg" style="margin-top:6px"><div class="bar-fill" style="width:69%;background:#f59e0b"></div></div>
                 </div>
               </div>
+              <div class="mock-card">
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#e2542c;margin-bottom:4px">Coach Novo</div>
+                <div style="color:#d6d3cd">You are 68 g short on protein today. Paneer, dal + curd, or whey with dinner closes the gap cleanly.</div>
+              </div>
+              <div style="margin-top:10px">
+                <div class="mock-row"><span>Poha, 1 bowl <span style="color:#83817c">· Breakfast</span></span><span class="num" style="font-weight:700">210 kcal</span></div>
+                <div class="mock-row"><span>Roti × 2, Lentil dal <span style="color:#83817c">· Lunch</span></span><span class="num" style="font-weight:700">480 kcal</span></div>
+              </div>
+              <a class="mock-cta" href="https://app.igniteclub.novoraft.com/">+ Log a meal</a>
             </div>
-            <div class="chat">
-              <div class="bubble coach">Nice work! You hit your protein goal 5 days straight. Let's add one more push session this week.</div>
-              <div class="bubble me">What should I train today?</div>
-              <div class="bubble coach">Upper body. You're recovered and slightly under on calories, so keep sets crisp: bench, rows, shoulder press.</div>
-              <div class="metrics">
-                <div class="metric"><b>1,840</b><small>kcal today</small></div>
-                <div class="metric"><b>142g</b><small>protein</small></div>
-                <div class="metric"><b>4/5</b><small>workouts</small></div>
+
+            <!-- Coach Tab -->
+            <div class="mock-pane" data-pane="coach">
+              <div class="mock-top">
+                <span>Coach Portal · Morning Queue</span>
+                <span class="mock-badge badge-amber">3 to message</span>
+              </div>
+              <div class="mock-card" style="margin-top:12px">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                  <strong style="font-size:13px">Pre-Session Brief (14d)</strong>
+                  <span style="font-size:11px;color:#83817c">Consented only</span>
+                </div>
+                <div style="margin-top:8px;color:#d6d3cd;font-size:12px">
+                  6 gym visits · 4 workouts · Protein avg 85/140g · Weight −1.5 kg
+                </div>
+                <div style="margin-top:8px;font-size:11px;color:#f29a80">
+                  Ask today: No lower-body exercises logged in 14 days — knee fatigue or ready for light legs?
+                </div>
+              </div>
+              <div class="mock-card">
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#e2542c;margin-bottom:4px">Plan in 1 line</div>
+                <div style="color:#aba9a4;font-style:italic">“Lose 6kg in 3 months, knee pain, vegetarian”</div>
+                <div class="chip-row">
+                  <span class="mini-chip">Fat loss</span>
+                  <span class="mini-chip">Vegetarian</span>
+                  <span class="mini-chip">Knee-safe</span>
+                  <span class="mini-chip num">1,850 kcal · 145g P</span>
+                </div>
+              </div>
+              <div style="margin-top:12px;font-size:11px;color:#aba9a4;font-weight:600">Ask Your Clients</div>
+              <div class="chip-row">
+                <span class="mini-chip">Who skipped legs in 3 weeks?</span>
+                <span class="mini-chip">Who logged nothing this week?</span>
+                <span class="mini-chip">Low on protein?</span>
+              </div>
+            </div>
+
+            <!-- Admin Tab -->
+            <div class="mock-pane" data-pane="admin">
+              <div class="mock-top">
+                <span>Iron Yard · Front Desk</span>
+                <span class="mock-badge badge-green"><span class="dot-green"></span>Live · Door Open</span>
+              </div>
+              <div class="mock-kpi-grid num">
+                <div class="mock-kpi" style="border-color:rgba(226,84,44,0.45)">
+                  <div class="k">Checked in today</div>
+                  <div class="v">18 <span style="font-size:13px;color:#83817c;font-weight:500">of 128</span></div>
+                  <div class="s" style="color:#e2542c">Live Pass &amp; Trial Desk</div>
+                </div>
+                <div class="mock-kpi">
+                  <div class="k">Collected (30d)</div>
+                  <div class="v" style="color:#86efac">₹48,600</div>
+                  <div class="s">0% fee deducted from gym</div>
+                </div>
+              </div>
+              <div class="mock-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                  <strong style="font-size:12px">Today’s Brief — Top Calls</strong>
+                  <span class="mock-badge badge-ember">Copy Brief</span>
+                </div>
+                <div class="mock-row">
+                  <span><strong>Priya N.</strong> <span style="color:#83817c">· New trial lead</span></span>
+                  <span class="mock-badge badge-green">WhatsApp</span>
+                </div>
+                <div class="mock-row">
+                  <span><strong>Asha K.</strong> <span style="color:#83817c">· Ends in 4d (18 visits)</span></span>
+                  <span class="mock-badge badge-amber">Renew</span>
+                </div>
+                <div class="mock-row">
+                  <span><strong>Kabir R.</strong> <span style="color:#83817c">· Silent 8d · Churn 68</span></span>
+                  <span class="mock-badge badge-ember">Call</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Coach Novo -->
-  <section class="novo block" id="coach">
-    <div class="wrap novo-grid">
-      <div>
-        <span class="eyebrow">Coach Novo</span>
-        <h2>An optional AI coach that can use your logs.</h2>
-        <p>After you opt in, Coach Novo uses relevant workouts, meals and goals you choose to share to provide practical general-wellness guidance.</p>
-        <ul class="checks">
-          <li><span class="check">&#10003;</span> Personalized daily guidance based on your real data</li>
-          <li><span class="check">&#10003;</span> Remembers your preferences, injuries, diet and schedule</li>
-          <li><span class="check">&#10003;</span> Explains the "why" behind every recommendation</li>
-          <li><span class="check">&#10003;</span> Consent required before relevant context is sent for AI processing</li>
-        </ul>
-      </div>
-      <div class="novo-card">
-        <p class="q">You asked</p>
-        <p class="a">"I've been stuck at the same weight for two weeks, what should I change?"</p>
-        <div style="height:16px"></div>
-        <p class="q">Coach Novo</p>
-        <p class="a">Your intake has crept up on weekends while training stayed flat. <strong>Let's tighten Saturday & Sunday meals</strong> and add a 20-minute walk after dinner. Keep protein at 140g. Re-check in 10 days, you should see the scale move again.</p>
-        <div class="tag-row">
-          <span class="tag">Trend-aware</span>
-          <span class="tag">Goal: fat loss</span>
-          <span class="tag">Diet: high-protein</span>
-          <span class="tag">Actionable</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    <section class="block" id="roles">
+      <div class="wrap">
+        <div class="sec-eyebrow">One platform, three dedicated portals</div>
+        <h2>Built for the floor, not spreadsheets.</h2>
+        <p class="sec-sub">Whether you train solo, coach 40 clients, or run a multi-branch gym, every role gets its own focused workspace with strict privacy boundaries.</p>
 
-  <!-- Features -->
-  <section class="block" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Everything in one app</span>
-        <h2>Train, eat and track, all in one place.</h2>
-        <p>A complete fitness toolkit that works together, so your coach always has the full picture.</p>
-      </div>
-      <div class="features">
-        <div class="feature">
-          <div class="ic">&#127947;</div>
-          <h3>Workout Tracking</h3>
-          <p>Follow expert-designed plans or build your own routines. Log sets, reps and weights, with guided exercises, images and video demos.</p>
-        </div>
-        <div class="feature">
-          <div class="ic">&#127859;</div>
-          <h3>Nutrition Logging</h3>
-          <p>Log meals from a rich food database and keep an eye on calories, protein, carbs, fats and fiber against your daily targets.</p>
-        </div>
-        <div class="feature">
-          <div class="ic">&#128200;</div>
-          <h3>Progress &amp; Measurements</h3>
-          <p>Record body measurements and weight over time. Visualize your trends with clean charts and multi-week summaries.</p>
-        </div>
-        <div class="feature">
-          <div class="ic">&#127919;</div>
-          <h3>Smart Daily Targets</h3>
-          <p>Get personalized calorie and nutrient targets calculated from your profile and goal, from fat loss to muscle building.</p>
-        </div>
-        <div class="feature">
-          <div class="ic">&#128170;</div>
-          <h3>Goals That Motivate</h3>
-          <p>Set meaningful goals with clear check-ins, weight loss, gain, muscle, strength or calisthenics, and stay accountable.</p>
-        </div>
-        <div class="feature">
-          <div class="ic">&#128274;</div>
-          <h3>Privacy-First</h3>
-          <p>No account needed. Core logs use local/native storage; selected iOS records may sync through your private iCloud account. AI is optional and consent-based.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+        <div class="grid-3">
+          <div class="card">
+            <span class="role-tag">Members &amp; Solo</span>
+            <h3>Log faster. Own your data.</h3>
+            <p>Full daily tracking with or without a gym membership. Indian household portions (katori, roti, bowl, glass) plus global foods.</p>
+            <ul>
+              <li>Calories, macros, fibre, vitamins &amp; minerals</li>
+              <li>910+ exercise library with PRs &amp; rest timers</li>
+              <li>Hydration, weight trends &amp; daily streaks</li>
+              <li>Optional Coach Novo AI after explicit consent</li>
+              <li>Live 6-digit Member Pass for front-desk check-in</li>
+            </ul>
+            <a class="card-link" href="https://app.igniteclub.novoraft.com/">Start tracking free →</a>
+          </div>
 
-  <!-- How it works -->
-  <section class="novo block" id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">How it works</span>
-        <h2>Get started in minutes.</h2>
-        <p>No sign-up, no friction. Just open the app and start igniting your fitness journey.</p>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="n">1</div>
-          <h3>Set your goal</h3>
-          <p>Pick your primary goal and get personalized daily targets built from your profile.</p>
-        </div>
-        <div class="step">
-          <div class="n">2</div>
-          <h3>Log as you go</h3>
-          <p>Track workouts, meals and measurements. Everything stays neatly in one place.</p>
-        </div>
-        <div class="step">
-          <div class="n">3</div>
-          <h3>Let Coach Novo guide you</h3>
-          <p>Ask anything. Coach Novo turns your data into clear, personalized next steps.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+          <div class="card">
+            <span class="role-tag">Coaches</span>
+            <h3>Walk onto the floor knowing.</h3>
+            <p>Actionable coaching tools built right on top of verified check-ins and strictly consented client logs — zero fee distractions.</p>
+            <ul>
+              <li><strong>Morning Queue:</strong> ranked clients + draft follow-up</li>
+              <li><strong>Pre-Session Brief (14d):</strong> stats + 3 questions to ask</li>
+              <li><strong>Plan in 1 line:</strong> joint-safe split &amp; macro draft</li>
+              <li><strong>Ask Your Clients:</strong> plain-English client search</li>
+              <li>Coaches never see member fees, dues, or payouts</li>
+            </ul>
+            <a class="card-link" href="https://app.igniteclub.novoraft.com/coach-portal/">Open Coach Portal →</a>
+          </div>
 
-  <!-- CTA -->
-  <section class="block">
-    <div class="wrap">
-      <div class="cta-band">
-        <h2>Ignite your fitness journey today.</h2>
-        <p>Download Ignite Club and let Coach Novo help you show up, stay consistent and hit your goals.</p>
-        <div class="store-badges">
-          <a class="store-btn" href="https://apps.apple.com/app/id6786595576" target="_blank" rel="noopener" aria-label="Download on the App Store">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 2.98-.83.93-2.17 1.65-3.29 1.56-.14-1.1.42-2.27 1.06-2.99.72-.82 2.02-1.44 3.15-1.55.03.16.2 0 .2 0zM20.9 17.02c-.55 1.27-.81 1.84-1.52 2.97-.99 1.57-2.38 3.53-4.1 3.54-1.53.02-1.92-.99-4-.98-2.08.01-2.51.99-4.04.98-1.72-.01-3.04-1.77-4.03-3.34C-.29 16.6-.53 11.3 1.62 8.42 2.99 6.6 4.94 5.5 6.86 5.5c1.9 0 3.09 1 4.66 1 1.52 0 2.45-1 4.65-1 1.72 0 3.55.94 4.85 2.56-4.26 2.33-3.57 8.4.88 8.96z"/></svg>
-            <span class="st"><small>Download on the</small><b>App Store</b></span>
-          </a>
-          <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness" target="_blank" rel="noopener" aria-label="Get it on Google Play">
-            <svg viewBox="0 0 24 24"><path fill="#00d2ff" d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1L13.3 12v-.2L3.7 1.7l-.1.1z"/><path fill="#ffce00" d="M16.6 15.3 13.3 12v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1z"/><path fill="#ff3a44" d="M16.7 15.2 13.3 11.9 3.6 21.7c.4.4 1 .4 1.7.1l11.4-6.6"/><path fill="#00e676" d="M16.7 8.7 5.3 2.2C4.6 1.8 4 1.9 3.6 2.3l9.7 9.6 3.4-3.2z"/></svg>
-            <span class="st"><small>Get it on</small><b>Google Play</b></span>
-          </a>
+          <div class="card" id="gyms">
+            <span class="role-tag">Gym Owners</span>
+            <h3>Free gym software &amp; website.</h3>
+            <p>Enroll members, catch churn early, collect renewals with 0% gym fee, and turn every Instagram link into walk-in leads.</p>
+            <ul>
+              <li><strong>Today’s Brief:</strong> 8 AM pulse + top 3 calls + Copy Brief</li>
+              <li><strong>Churn Risk Score:</strong> catches week-1 no-shows &amp; fades</li>
+              <li><strong>Personalized Renewals:</strong> real visits &amp; progress pitch</li>
+              <li><strong>Public Gym Website:</strong> SEO page + QR reception poster</li>
+              <li>Paid &amp; Free (₹0) plans, CSV exports &amp; receipts</li>
+            </ul>
+            <a class="card-link" href="https://app.igniteclub.novoraft.com/admin/">Enroll your gym free →</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="block" id="privacy">
+      <div class="wrap">
+        <div class="sec-eyebrow">Privacy by design</div>
+        <h2>Your health logs belong to you — always.</h2>
+        <p class="sec-sub">Joining a gym or working with a coach never automatically exposes your personal diary.</p>
+
+        <div class="trust-grid">
+          <div class="trust-item">
+            <strong>Sharing OFF by default</strong>
+            <span>Workouts, Nutrition, Water, and Body Weight stay private until you toggle each category on.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Pre-join history control</strong>
+            <span>Choose per gym whether to share activity logged before joining or only from your start date onward.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Strict coach isolation</strong>
+            <span>Coaches see only assigned clients and consented routines. Member fees and dues stay admin-only.</span>
+          </div>
+          <div class="trust-item">
+            <strong>Delete anytime</strong>
+            <span>Export your backup or permanently delete your account and synced cloud data in one flow.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="wrap">
+        <div class="sec-eyebrow">Common questions</div>
+        <h2>Quick answers before you jump in.</h2>
+
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary>Can I use Ignite Club if I don’t belong to a gym?</summary>
+            <p>Yes. Solo athletes get full calorie, macro, micronutrient, hydration, body weight, workout tracking, and optional Coach Novo AI without enrolling in any gym.</p>
+          </details>
+          <details class="faq">
+            <summary>Is Ignite Club really free for gym owners?</summary>
+            <p>Yes. Creating your gym, managing plans (including ₹0 Free plans), Live Pass check-ins, 1-day guest trial passes, Coach Portal, churn scoring, daily briefs, and your public gym website are free. On optional online renewals, 100% of your plan price settles to your gym while members pay a small platform fee.</p>
+          </details>
+          <details class="faq">
+            <summary>Do gyms get their own public website?</summary>
+            <p>Yes. Every gym gets a clean, SEO-ready public page under <code>app.igniteclub.novoraft.com/g/&lt;your-gym&gt;</code> with amenities, equipment, coaches, photos, plans, lead/trial enrollment forms, and a downloadable QR reception poster.</p>
+          </details>
+          <details class="faq">
+            <summary>What happens when I use Coach Novo AI?</summary>
+            <p>Coach Novo stays off until you explicitly opt in. Once enabled, your message and a compact summary of relevant fitness logs are sent via our proxy to Google Gemini without your name, email, or account ID.</p>
+          </details>
+          <details class="faq">
+            <summary>Where is Ignite Club available?</summary>
+            <p>Ignite Club runs on Web (<a href="https://app.igniteclub.novoraft.com/" style="color:var(--ember);text-decoration:underline">app.igniteclub.novoraft.com</a>), iOS (App Store), and Android (Google Play). Web has zero third-party ads.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="border-top:0;padding-top:16px">
+      <div class="wrap">
+        <div class="ember-hero final-cta">
+          <div>
+            <h2>Ready to train smarter or modernize your gym?</h2>
+            <p>Open the web app in seconds, download on iOS or Android, or launch your free gym workspace and public page today.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="btn btn-primary" href="https://app.igniteclub.novoraft.com/">Open Web App</a>
+            <a class="btn" style="background:#1c1c22;color:#f6f4f0;border:1px solid #303038" href="https://app.igniteclub.novoraft.com/admin/">Enroll Your Gym Free</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    <div class="wrap foot">
-      <div class="brand" style="font-size:18px">
-        <span class="logo" style="width:34px;height:34px;font-size:18px;border-radius:11px">&#128293;</span>
-        <span>Ignite Club</span>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5-2.5 5-2.5 8a4.5 4.5 0 0 0 9 0c0-2-1-4-2.5-5.5C15 8 13.5 9 12 3Z"/><path d="M12 12c-1 1-1.5 2-1.5 3a2.5 2.5 0 0 0 5 0c0-1.5-1-2.5-3.5-3Z"/></svg>
+            </span>
+            <span>Ignite Club</span>
+          </a>
+          <p style="margin-top:10px;max-width:280px">All Black (Ember Ink) &amp; Clean white fitness tracking, coaching copilot, and free gym software.</p>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="https://app.igniteclub.novoraft.com/">Member Web App</a></li>
+            <li><a href="https://app.igniteclub.novoraft.com/coach-portal/">Coach Portal</a></li>
+            <li><a href="https://app.igniteclub.novoraft.com/admin/">Gym Admin Portal</a></li>
+            <li><a href="https://app.igniteclub.novoraft.com/gyms/">Gym Directory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="/free-gym-management-software/">Free Gym Software</a></li>
+            <li><a href="/indian-food-calorie-tracker/">Indian Food Tracker</a></li>
+            <li><a href="/free-calorie-tracker/">Calorie &amp; Macro Tracker</a></li>
+            <li><a href="/gym-workout-tracker/">Gym Workout Tracker</a></li>
+            <li><a href="/micronutrient-tracker/">Micronutrient Tracker</a></li>
+            <li><a href="/ai-fitness-coach/">AI Fitness Coach</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal &amp; Support</h4>
+          <ul>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/support.html">Support &amp; FAQ</a></li>
+            <li><a href="https://app.igniteclub.novoraft.com/terms/">Terms of Service</a></li>
+            <li><a href="https://app.igniteclub.novoraft.com/delete-account/">Delete Account</a></li>
+            <li><a href="mailto:igniteclub@welqa.com">igniteclub@welqa.com</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="foot-links">
-        <a href="free-calorie-tracker/">Calorie tracker</a>
-        <a href="indian-food-calorie-tracker/">Indian foods</a>
-        <a href="micronutrient-tracker/">Micronutrients</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
-        <a href="mailto:igniteclub1974@gmail.com">Contact</a>
+      <div class="foot-bottom">
+        <span>© 2026 Ignite Club · General wellness &amp; gym operations software, not medical advice.</span>
+        <span>
+          <a href="https://apps.apple.com/app/id6786595576">iOS</a> ·
+          <a href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness">Android</a> ·
+          <a href="https://app.igniteclub.novoraft.com/">Web</a>
+        </span>
       </div>
-      <div>&copy; <span id="year"></span> Ignite Club. All rights reserved.</div>
     </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      var icon = document.getElementById("themeIcon");
+      var text = document.getElementById("themeText");
+      function sync(){
+        var light = root.classList.contains("light");
+        if (icon) icon.textContent = light ? "☾" : "☀";
+        if (text) text.textContent = light ? "All Black" : "Clean white";
+      }
+      sync();
+      if (btn) btn.addEventListener("click", function(){
+        var isLight = root.classList.toggle("light");
+        try { localStorage.setItem("ignite-site-theme", isLight ? "light" : "dark"); } catch(e){}
+        sync();
+      });
+
+      var tabs = document.querySelectorAll(".preview-tab");
+      var panes = document.querySelectorAll(".mock-pane");
+      tabs.forEach(function(tab){
+        tab.addEventListener("click", function(){
+          var target = tab.getAttribute("data-tab");
+          tabs.forEach(function(t){
+            var on = t === tab;
+            t.classList.toggle("active", on);
+            t.setAttribute("aria-selected", on ? "true" : "false");
+          });
+          panes.forEach(function(p){
+            p.classList.toggle("active", p.getAttribute("data-pane") === target);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
-</content>

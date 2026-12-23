@@ -1,49 +1,77 @@
 from pathlib import Path
 from html import escape
+import json
 
 ROOT = Path(__file__).parent
 BASE = "https://igniteclub.novoraft.com"
+WEB = "https://app.igniteclub.novoraft.com/"
+ADMIN = "https://app.igniteclub.novoraft.com/admin/"
 PLAY = "https://play.google.com/store/apps/details?id=com.igniteclub.fitness"
 APPLE = "https://apps.apple.com/app/id6786595576"
 
 PAGES = [
     {
-        "slug": "free-calorie-tracker",
-        "title": "Free Calorie & Macro Tracker Without an Account",
-        "description": "Track calories, protein, carbs, fat, fibre, water and workouts for free with Ignite Club. No account or subscription required.",
-        "eyebrow": "Free calorie and macro tracker",
-        "heading": "Track calories and macros without creating an account",
-        "intro": "Ignite Club combines meal, nutrient, workout and progress tracking in one free-with-ads app. Start logging immediately, without a sign-up or subscription screen.",
+        "slug": "free-gym-management-software",
+        "title": "Free Gym Management Software, Attendance & Gym Website",
+        "description": "Free gym management software with Live Member Pass check-ins, 1-day trial passes, Coach Portal, churn scoring, daily owner briefs, and your gym's own SEO website.",
+        "eyebrow": "Free gym management software",
+        "heading": "Run your gym for free — with your own website & AI copilot",
+        "intro": "Ignite Club gives gym owners member management, Live Pass check-ins, Coach Portal, churn risk scoring, daily 8 AM briefs, and a public gym website with QR posters — at zero platform fee to the gym.",
+        "cta_primary": ("Enroll Your Gym Free", ADMIN),
         "benefits": [
-            "Track calories, protein, carbohydrates, fat and fibre",
-            "Compare each day with personalized nutrition targets",
-            "Log meals in grams, pieces, bowls, glasses and katori",
-            "Keep meal and workout tracking together",
+            "Live 6-digit Member Pass check-ins & single-use 1-day trial passes",
+            "Free public SEO gym website with photos, coaches & lead forms",
+            "Churn Risk Score & Owner's Daily Brief with top 3 calls to make",
+            "Coach Portal with Morning Queue, 14d Pre-Session Brief & Plan in 1 line",
         ],
         "sections": [
-            ("Useful without a paid tier", "Core calorie, macro, workout, progress and target tracking is available without an account or subscription. Ignite Club is supported by advertising."),
-            ("Optional help from Coach Novo", "Coach Novo can use the logs you choose to share to answer questions and suggest practical next steps. AI processing stays off until you provide consent."),
+            ("0% fee deducted from your gym", "Create paid and ₹0 Free plans, track offline Cash/UPI/Card receipts, export CSVs, and accept optional online renewals where 100% of your plan price goes to your gym."),
+            ("Built-in coach & privacy separation", "Assign coaches to members without exposing fees, dues, or payouts. Members explicitly opt in before sharing Workouts, Nutrition, Water, or Body Weight with staff."),
         ],
         "faqs": [
-            ("Is Ignite Club free?", "Yes. Ignite Club is free with advertising and does not require a subscription."),
-            ("Do I need an account?", "No. You can start tracking without creating an Ignite Club account."),
+            ("Is Ignite Club free for gym owners?", "Yes. Core gym management, check-ins, Coach Portal, retention insights, and public gym websites are free for gyms."),
+            ("Can coaches see member payments or dues?", "No. Member fees, invoices, and payout settings are strictly restricted to Gym Admins."),
+        ],
+    },
+    {
+        "slug": "free-calorie-tracker",
+        "title": "Free Calorie & Macro Tracker for Web, iOS & Android",
+        "description": "Track calories, protein, carbs, fat, fibre, water and workouts for free on Web, iOS, and Android with Ignite Club and optional Coach Novo AI.",
+        "eyebrow": "Free calorie and macro tracker",
+        "heading": "Track calories and macros with zero clutter",
+        "intro": "Ignite Club combines meal, nutrient, workout, hydration, and streak tracking in one high-contrast app across Web, iOS, and Android. Use it solo or optionally connect to a gym.",
+        "cta_primary": ("Open Web App", WEB),
+        "benefits": [
+            "Track calories, protein, carbohydrates, fat and fibre",
+            "Compare each day against personalized nutrition targets",
+            "Log meals in grams, pieces, bowls, glasses and katori",
+            "Sync privately across Web, iOS and Android with zero ads on Web",
+        ],
+        "sections": [
+            ("Full solo experience", "Track your meals, macros, workouts, and progress independently without enrolling in any gym or paying for a tracker subscription. Native mobile apps are supported by ads; the web app has no third-party ads."),
+            ("Optional help from Coach Novo", "Coach Novo uses the logs you choose to share to answer questions and suggest practical next steps. AI processing stays off until you explicitly consent."),
+        ],
+        "faqs": [
+            ("Is Ignite Club free?", "Yes. Core tracking is free on Web, iOS, and Android with no required subscription."),
+            ("Can I use it without joining a gym?", "Yes. Gym membership is completely optional."),
         ],
     },
     {
         "slug": "indian-food-calorie-tracker",
         "title": "Indian Food Calorie Tracker With Katori and Bowl Units",
-        "description": "Log roti, dal, paneer and other Indian foods using familiar portions such as katori, bowls, glasses, pieces, ml and grams.",
+        "description": "Log roti, dal, paneer, poha, chai and other Indian foods using familiar portions such as katori, bowls, glasses, pieces, ml and grams.",
         "eyebrow": "Indian food calorie tracker",
         "heading": "Log Indian foods in portions you actually use",
         "intro": "Ignite Club includes broad Indian food coverage and familiar household units, so every meal does not have to be converted into grams first.",
+        "cta_primary": ("Open Web App", WEB),
         "benefits": [
-            "Search foods such as roti, dal, paneer, poha and rajma",
+            "Search foods such as roti, dal, paneer, poha, rajma and chai",
             "Use katori, bowls, pieces, glasses, ml or grams",
-            "See calories and macros against your daily targets",
+            "See calories and macros against your daily targets instantly",
             "Track mixed Indian and global meals in the same diary",
         ],
         "sections": [
-            ("Familiar portions, clearer estimates", "Choose the closest available household portion, then adjust the quantity. Nutrition values remain estimates and can vary by recipe and serving size."),
+            ("Familiar portions, clearer estimates", "Choose the closest available household portion, then adjust the quantity. Nutrition values remain practical estimates and can vary by recipe and serving size."),
             ("Built for everyday food logging", "The tracker covers calories, protein, carbohydrates, fat and fibre, with selected vitamins and minerals available in the same daily view."),
         ],
         "faqs": [
@@ -58,11 +86,12 @@ PAGES = [
         "eyebrow": "Macro and micronutrient tracker",
         "heading": "See more than calories and protein",
         "intro": "Ignite Club places macros and selected micronutrients beside your daily targets, helping you notice broad patterns in what you log.",
+        "cta_primary": ("Open Web App", WEB),
         "benefits": [
             "Track calories, protein, carbohydrates, fat and fibre",
             "Review iron, calcium, potassium and sodium",
             "Monitor vitamins C, D and B12 where food data is available",
-            "Use daily targets based on your profile and goal",
+            "Use daily targets calibrated to your profile and goal",
         ],
         "sections": [
             ("One daily nutrition view", "Meals contribute to a combined daily view, making it easier to review macro and micronutrient patterns without maintaining separate trackers."),
@@ -76,23 +105,24 @@ PAGES = [
     {
         "slug": "gym-workout-tracker",
         "title": "Free Gym Workout, Sets and Reps Tracker",
-        "description": "Plan workouts, log sets, reps and weights, reuse previous values, and review strength, volume and muscle-balance trends.",
+        "description": "Plan workouts across 910+ exercises, log sets, reps and weights, reuse previous values, and review PRs, volume and progress trends.",
         "eyebrow": "Gym and workout tracker",
         "heading": "Keep your workout log beside your nutrition",
-        "intro": "Ignite Club supports ready-made and custom routines, guided sessions, rest timers and progress views without requiring a separate gym-log subscription.",
+        "intro": "Ignite Club supports 910+ exercises, ready-made and custom routines, guided sessions, rest timers and PR tracking — all synced privately alongside your nutrition.",
+        "cta_primary": ("Open Web App", WEB),
         "benefits": [
-            "Create custom routines or follow ready-made plans",
-            "Log sets, reps and weights during a guided workout",
+            "Browse 910+ exercises filtered by muscle, equipment & level",
+            "Log sets, reps and weights during a focused guided workout",
             "Continue from values saved in your previous session",
-            "Review personal records, volume and muscle-balance trends",
+            "Review personal records, volume and streak trends",
         ],
         "sections": [
-            ("Less setup between sets", "Previous workout values can be prefilled, while rest timers and one-exercise-at-a-time guidance keep the current session focused."),
-            ("Training and nutrition together", "Workout history, meals, hydration, measurements and goals share one progress system so you can review consistency across the whole routine."),
+            ("Less setup between sets", "Previous workout values can be prefilled, while built-in rest timers and clean tabular set rows keep every session fast."),
+            ("Training and nutrition together", "Workout history, meals, hydration, measurements and optional coach plans share one progress view so you stay consistent."),
         ],
         "faqs": [
-            ("Can I create my own workout?", "Yes. You can create custom routines as well as use the included workout plans."),
-            ("Does it remember previous weights and reps?", "Yes. Ignite Club can continue from values saved during your previous workout."),
+            ("Can I create my own workout?", "Yes. You can create custom routines as well as follow the included 3-day and 6-day plans."),
+            ("Does it remember previous weights and reps?", "Yes. Ignite Club continues from values saved during your previous session."),
         ],
     },
     {
@@ -100,17 +130,18 @@ PAGES = [
         "title": "Optional AI Fitness Coach Based on Your Logs",
         "description": "Coach Novo uses the meals, workouts, goals and preferences you consent to share to provide practical general-wellness guidance.",
         "eyebrow": "Consent-based AI fitness coach",
-        "heading": "Ask an AI coach that can use your recent logs",
-        "intro": "Coach Novo can answer questions about what you logged, what remains against your targets and practical next steps that fit your stated preferences.",
+        "heading": "Ask an AI coach that actually sees your recent logs",
+        "intro": "Coach Novo answers questions about what you logged, splits compound meal messages into ready-to-save items, and suggests practical next steps based on your goals.",
+        "cta_primary": ("Open Web App", WEB),
         "benefits": [
-            "Ask questions in everyday language",
+            "Ask questions or log compound meals in plain English",
             "Use recent meals, workouts and goals as optional context",
-            "Describe a meal and review a proposed log before applying it",
+            "Review proposed meal/workout logs before anything is saved",
             "Keep AI processing off until you explicitly consent",
         ],
         "sections": [
-            ("Your choice before cloud processing", "Coach Novo is optional. After consent, your message and a compact relevant fitness summary are sent through Ignite Club's service to Google Gemini."),
-            ("Wellness guidance, not medical advice", "Coach Novo can help with general fitness organization and reflection. It is not a clinician and should not be used for diagnosis, treatment or emergencies."),
+            ("Your choice before cloud processing", "Coach Novo is optional. After consent, your message and a compact relevant fitness summary are sent via Ignite Club's proxy to Google Gemini without your name or email."),
+            ("Wellness guidance, not medical advice", "Coach Novo helps with everyday fitness organization and reflection. It is not a clinician and should not be used for diagnosis, treatment or emergencies."),
         ],
         "faqs": [
             ("Does Coach Novo read my logs automatically?", "No. Coach Novo remains off until you accept the in-app disclosure and choose to use it."),
@@ -120,37 +151,43 @@ PAGES = [
 ]
 
 STYLE = """
-:root{--red:#e11d2a;--dark:#16181d;--muted:#667085;--line:#ececf0;--soft:#fff5f5}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--dark);line-height:1.65;background:#fff}
-a{color:inherit}.wrap{max-width:1040px;margin:auto;padding:0 24px}
-nav{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-size:20px;font-weight:850;text-decoration:none}.stores{display:flex;gap:18px;font-size:14px;font-weight:700}
-header{background:radial-gradient(700px 420px at 90% 0,#ffe4e5,transparent),var(--soft);padding:88px 0}
-.eyebrow{color:var(--red);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
-h1{font-size:clamp(38px,7vw,64px);line-height:1.05;letter-spacing:-.035em;max-width:850px;margin:16px 0 24px}
-.lead{font-size:20px;color:var(--muted);max-width:760px}.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.button{padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:750;background:var(--dark);color:#fff}
-.button.red{background:var(--red)}main{padding:72px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{border:1px solid var(--line);border-radius:18px;padding:24px;font-weight:700}
-.section{padding:64px 0;border-bottom:1px solid var(--line)}h2{font-size:28px;margin:0 0 10px}.section p,.faq p{color:var(--muted)}
-.faq{padding:24px 0}.links{display:flex;flex-wrap:wrap;gap:18px;padding:46px 0}.links a{color:var(--red);font-weight:700}
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.stores{gap:10px;font-size:12px}header{padding:60px 0}}
+:root{--bg:#0a0a0b;--surface:#131316;--surface2:#1b1b20;--fg:#f6f4f0;--muted:#aba9a4;--border:#24242a;--primary:#c6431d;--ember:#e2542c}
+html.light{--bg:#ffffff;--surface:#ffffff;--surface2:#f4f4f2;--fg:#0a0a0a;--muted:#5c5c5c;--border:#e7e6e3;--primary:#c6431d;--ember:#b83a16}
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--fg);line-height:1.65;background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1040px;margin:auto;padding:0 20px}
+nav{height:64px;display:flex;align-items:center;border-bottom:1px solid var(--border)}
+.nav-in{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:17px;font-weight:800;text-decoration:none}.stores{display:flex;gap:14px;font-size:13px;font-weight:650;color:var(--muted)}
+.stores a{text-decoration:none}.stores a:hover{color:var(--fg)}
+header{background:radial-gradient(700px 380px at 88% 0,rgba(226,84,44,.18),transparent 62%),var(--bg);padding:72px 0 56px;border-bottom:1px solid var(--border)}
+.eyebrow{color:var(--ember);font-weight:750;text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.06;letter-spacing:-.035em;max-width:820px;margin:14px 0 20px;font-weight:850}
+.lead{font-size:18px;color:var(--muted);max-width:700px;margin:0}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:650;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--fg)}
+.button.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+main{padding:52px 0 32px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:22px;font-weight:650;font-size:15px}
+.section{padding:44px 0;border-bottom:1px solid var(--border)}h2{font-size:26px;letter-spacing:-.02em;margin:0 0 10px}.section p,.faq p{color:var(--muted);margin:0;font-size:15px}
+.faq{padding:18px 0;border-top:1px solid var(--border)}.faq:first-of-type{border-top:0}
+.links{display:flex;flex-wrap:wrap;gap:16px;padding:36px 0 16px}.links a{color:var(--ember);font-weight:650;font-size:14px;text-decoration:none}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:13px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--fg)}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.stores{gap:10px;font-size:12px}header{padding:48px 0 40px}}
 """
 
 
 def schema(page):
-    import json
     app = {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Ignite Club",
         "applicationCategory": "HealthApplication",
-        "operatingSystem": "Android, iOS",
+        "operatingSystem": "Web, Android, iOS",
         "url": f"{BASE}/{page['slug']}/",
         "description": page["description"],
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "downloadUrl": [PLAY, APPLE],
+        "downloadUrl": [WEB, PLAY, APPLE],
         "featureList": page["benefits"],
     }
     faq = {
@@ -166,13 +203,14 @@ def schema(page):
 
 def render(page):
     app_schema, faq_schema = schema(page)
+    cta_label, cta_href = page.get("cta_primary", ("Open Web App", WEB))
     cards = "".join(f'<div class="card">{escape(item)}</div>' for item in page["benefits"])
     sections = "".join(
         f'<section class="section"><h2>{escape(title)}</h2><p>{escape(body)}</p></section>'
         for title, body in page["sections"]
     )
     faqs = "".join(
-        f'<article class="faq"><h2>{escape(question)}</h2><p>{escape(answer)}</p></article>'
+        f'<article class="faq"><h3>{escape(question)}</h3><p>{escape(answer)}</p></article>'
         for question, answer in page["faqs"]
     )
     related = "".join(
@@ -190,21 +228,23 @@ def render(page):
 <meta property="og:title" content="{escape(page["title"], quote=True)}">
 <meta property="og:description" content="{escape(page["description"], quote=True)}">
 <meta property="og:url" content="{canonical}">
+<script>(function(){{try{{if(localStorage.getItem("ignite-site-theme")==="light")document.documentElement.classList.add("light")}}catch(e){{}}}})();</script>
 <script type="application/ld+json">{app_schema}</script>
 <script type="application/ld+json">{faq_schema}</script>
 <style>{STYLE}</style></head><body>
-<nav><div class="wrap" style="width:100%;display:flex;justify-content:space-between;align-items:center">
-<a class="brand" href="/">🔥 Ignite Club</a><div class="stores"><a href="{PLAY}">Google Play</a><a href="{APPLE}">App Store</a></div>
+<nav><div class="wrap nav-in">
+<a class="brand" href="/">Ignite Club</a>
+<div class="stores"><a href="{WEB}">Web App</a><a href="{PLAY}">Google Play</a><a href="{APPLE}">App Store</a></div>
 </div></nav>
 <header><div class="wrap"><div class="eyebrow">{escape(page["eyebrow"])}</div>
 <h1>{escape(page["heading"])}</h1><p class="lead">{escape(page["intro"])}</p>
-<div class="buttons"><a class="button red" href="{PLAY}">Get it on Google Play</a><a class="button" href="{APPLE}">Download on the App Store</a></div>
+<div class="buttons"><a class="button primary" href="{cta_href}">{escape(cta_label)}</a><a class="button" href="{PLAY}">Google Play</a><a class="button" href="{APPLE}">App Store</a></div>
 </div></header>
 <main class="wrap"><div class="grid">{cards}</div>{sections}
 <section class="section"><h2>Common questions</h2>{faqs}</section>
 <div class="links">{related}</div>
-<p style="color:var(--muted);font-size:13px">Ignite Club provides general wellness information and tracking tools, not medical advice. Nutrition values are estimates and may vary by food and serving.</p>
-</main><footer><div class="wrap">© Ignite Club · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a></div></footer>
+<p style="color:var(--muted);font-size:13px">Ignite Club provides general wellness information, tracking tools, and gym operations software — not medical advice. Nutrition values are estimates and may vary by food and serving.</p>
+</main><footer><div class="wrap">© 2026 Ignite Club · <a href="/privacy.html">Privacy</a> · <a href="/support.html">Support</a> · <a href="mailto:igniteclub@welqa.com">igniteclub@welqa.com</a></div></footer>
 </body></html>"""
 
 
