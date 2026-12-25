@@ -451,6 +451,7 @@
       background: var(--switch-off) !important;
       opacity: 0.55;
       cursor: not-allowed;
+      pointer-events: none;
     }
     .wk-switch:disabled::after, .wk-switch[aria-disabled="true"]::after {
       transform: translateX(0) !important;
@@ -1032,16 +1033,19 @@
             <p>Trust keeps members logging every day. Workout, nutrition, water, and body weight sharing with a gym or coach starts <strong>OFF by default</strong> — and Coach Novo AI stays off until a member explicitly opts in.</p>
             <div class="novo-switches">
               <div class="switch-row">
-                <span>Share workouts &amp; macros with gym coach</span>
-                <button type="button" class="wk-switch" id="toggleGymShare" role="switch" aria-checked="false" aria-label="Toggle sharing logs with gym coach"></button>
-              </div>
-              <div class="switch-row">
                 <span>Coach Novo AI assistant</span>
                 <button type="button" class="wk-switch" id="toggleNovo" role="switch" aria-checked="true" aria-label="Toggle Coach Novo AI"></button>
               </div>
               <div class="switch-row" id="shareRow">
-                <span>Allow Coach Novo to read recent logs</span>
+                <span>Meals and workouts shared with AI</span>
                 <button type="button" class="wk-switch" id="toggleShare" role="switch" aria-checked="true" aria-label="Toggle AI log reading"></button>
+              </div>
+              <div class="switch-row">
+                <span>
+                  Share workouts &amp; macros with gym coach
+                  <small style="display:block;font-size:11px;font-weight:400;color:var(--dim-soft);margin-top:2px">Gym sharing &middot; independent of AI</small>
+                </span>
+                <button type="button" class="wk-switch" id="toggleGymShare" role="switch" aria-checked="false" aria-label="Toggle sharing logs with gym coach"></button>
               </div>
             </div>
           </div>
@@ -1379,13 +1383,20 @@
       var shareRow = document.getElementById("shareRow");
       var novoChat = document.getElementById("novoChat");
       var privacyStatus = document.getElementById("privacyStatus");
+      var lastSharePref = true;
 
       function syncPrivacy() {
         var gymOn = toggleGymShare.getAttribute("aria-checked") === "true";
         var novoOn = toggleNovo.getAttribute("aria-checked") === "true";
-        var shareAi = toggleShare.getAttribute("aria-checked") === "true";
-        toggleShare.disabled = !novoOn;
-        toggleShare.setAttribute("aria-disabled", !novoOn ? "true" : "false");
+        if (!novoOn) {
+          toggleShare.setAttribute("aria-checked", "false");
+          toggleShare.disabled = true;
+          toggleShare.setAttribute("aria-disabled", "true");
+        } else {
+          toggleShare.disabled = false;
+          toggleShare.setAttribute("aria-disabled", "false");
+        }
+        var shareAi = novoOn && toggleShare.getAttribute("aria-checked") === "true";
         shareRow.classList.toggle("dimmed", !novoOn);
         novoChat.classList.toggle("off", !novoOn || !shareAi);
         privacyStatus.textContent =
@@ -1394,12 +1405,28 @@
           " · Coach Novo: " +
           (!novoOn ? "OFF (on-device only)" : (shareAi ? "ON" : "ON (no log sharing)"));
       }
-      [toggleGymShare, toggleNovo, toggleShare].forEach(function (sw) {
-        sw.addEventListener("click", function () {
-          if (sw.disabled) return;
-          sw.setAttribute("aria-checked", sw.getAttribute("aria-checked") !== "true" ? "true" : "false");
-          syncPrivacy();
-        });
+      toggleGymShare.addEventListener("click", function () {
+        toggleGymShare.setAttribute("aria-checked", toggleGymShare.getAttribute("aria-checked") !== "true" ? "true" : "false");
+        syncPrivacy();
+      });
+      toggleNovo.addEventListener("click", function () {
+        var nextNovoOn = toggleNovo.getAttribute("aria-checked") !== "true";
+        if (!nextNovoOn) {
+          lastSharePref = toggleShare.getAttribute("aria-checked") === "true";
+          toggleNovo.setAttribute("aria-checked", "false");
+          toggleShare.setAttribute("aria-checked", "false");
+        } else {
+          toggleNovo.setAttribute("aria-checked", "true");
+          toggleShare.setAttribute("aria-checked", lastSharePref ? "true" : "false");
+        }
+        syncPrivacy();
+      });
+      toggleShare.addEventListener("click", function () {
+        if (toggleNovo.getAttribute("aria-checked") !== "true" || toggleShare.disabled) return;
+        var nextShare = toggleShare.getAttribute("aria-checked") !== "true";
+        lastSharePref = nextShare;
+        toggleShare.setAttribute("aria-checked", nextShare ? "true" : "false");
+        syncPrivacy();
       });
 
       renderPlate();
