@@ -447,12 +447,21 @@
     }
     .wk-switch[aria-checked="true"] { background: var(--saff); }
     .wk-switch[aria-checked="true"]::after { transform: translateX(18px); }
-    .wk-switch:disabled { opacity: 0.55; cursor: not-allowed; }
+    .wk-switch:disabled, .wk-switch[aria-disabled="true"] {
+      background: var(--switch-off) !important;
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .wk-switch:disabled::after, .wk-switch[aria-disabled="true"]::after {
+      transform: translateX(0) !important;
+    }
 
     .wk-chat {
       background: var(--chat-bg); border: 1px solid var(--line-soft); border-radius: 16px;
       padding: 20px; display: flex; flex-direction: column; gap: 11px;
+      transition: opacity 200ms ease-out;
     }
+    .wk-chat.off { opacity: 0.42; }
     .chat-eyebrow {
       font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--dim-soft);
@@ -1368,7 +1377,7 @@
       var toggleNovo = document.getElementById("toggleNovo");
       var toggleShare = document.getElementById("toggleShare");
       var shareRow = document.getElementById("shareRow");
-      var novoAiText = document.getElementById("novoAiText");
+      var novoChat = document.getElementById("novoChat");
       var privacyStatus = document.getElementById("privacyStatus");
 
       function syncPrivacy() {
@@ -1376,8 +1385,9 @@
         var novoOn = toggleNovo.getAttribute("aria-checked") === "true";
         var shareAi = toggleShare.getAttribute("aria-checked") === "true";
         toggleShare.disabled = !novoOn;
+        toggleShare.setAttribute("aria-disabled", !novoOn ? "true" : "false");
         shareRow.classList.toggle("dimmed", !novoOn);
-        novoAiText.style.opacity = (!novoOn || !shareAi) ? "0.42" : "1";
+        novoChat.classList.toggle("off", !novoOn || !shareAi);
         privacyStatus.textContent =
           "Gym coach sees: " +
           (gymOn ? "Workouts & macros (enabled by member)" : "Pass & attendance only (routine sharing OFF)") +
