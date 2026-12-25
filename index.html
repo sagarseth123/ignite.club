@@ -3,702 +3,862 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ignite Club — Track Every Rep &amp; Meal. Run Your Entire Gym Free.</title>
-  <meta name="description" content="Free calorie, macro, micronutrient, and workout tracking with Indian &amp; global foods, Coach Novo AI, plus a free Gym Admin portal, Coach Portal, live check-in passes, and public gym websites." />
+  <title>Ignite Club — Real Indian food. Real numbers.</title>
+  <meta name="description" content="Poha, rajma, a katori of dal. Log what you actually ate and see calories, protein and trends without weighing anything. Free on Web, iOS, and Android, plus free gym & coaching software." />
   <link rel="canonical" href="https://igniteclub.novoraft.com/" />
-  <meta name="theme-color" content="#0a0a0b" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ignite Club" />
-  <meta property="og:title" content="Ignite Club — Fitness Tracker, AI Coach &amp; Free Gym Platform" />
-  <meta property="og:description" content="One platform for solo athletes, coaches, and gym owners. Web, iOS, and Android. Free for gyms with 0% platform cut." />
+  <meta property="og:title" content="Ignite Club — Real Indian food. Real numbers." />
+  <meta property="og:description" content="Log roti, dal, poha and paneer in katori or bowl units. Track 910+ exercises, optional Coach Novo AI, and free gym management software." />
   <meta property="og:url" content="https://igniteclub.novoraft.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ignite Club","applicationCategory":"HealthApplication","operatingSystem":"Web, Android, iOS","url":"https://igniteclub.novoraft.com/","description":"Calorie, macro, micronutrient and workout tracking with Indian and global foods, consent-based Coach Novo AI, Coach Portal, and free Gym Admin software with live passes and public gym websites.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":["https://app.igniteclub.novoraft.com/","https://play.google.com/store/apps/details?id=com.igniteclub.fitness","https://apps.apple.com/app/id6786595576"]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use Ignite Club without joining a gym?","acceptedAnswer":{"@type":"Answer","text":"Yes. Solo athletes get full calorie, macro, micronutrient, hydration, body weight, workout logging, and optional Coach Novo AI with zero gym required."}},{"@type":"Question","name":"Is Ignite Club really free for gym owners?","acceptedAnswer":{"@type":"Answer","text":"Yes. Gym Admin, Coach Portal, member management, Live Pass check-ins, 1-day trial passes, churn scoring, daily briefs, and your public gym website are free. On optional online renewals, 100% of your plan fee goes to your gym."}},{"@type":"Question","name":"Can gyms or coaches see my personal logs without permission?","acceptedAnswer":{"@type":"Answer","text":"No. Sharing for Workouts, Nutrition, Water, and Body Weight is OFF by default. You choose per gym what to share — including whether to share activity logged before you joined. Coaches never see member fees or payments."}},{"@type":"Question","name":"Does Coach Novo read my logs automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Coach Novo stays off until you accept the in-app consent prompt. When used, your message and a compact relevant summary are processed via our proxy using Google Gemini without sending your name or email."}}]}</script>
-  <script>
-    (function(){
-      try {
-        var t = localStorage.getItem("ignite-site-theme");
-        if (t === "light") document.documentElement.classList.add("light");
-      } catch(e){}
-    })();
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Ignite Club free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Solo calorie, macro, workout and streak tracking is free on Web, iOS, and Android. Web has zero third-party ads."}},{"@type":"Question","name":"Can I log food using katori and roti instead of grams?","acceptedAnswer":{"@type":"Answer","text":"Yes. Supported Indian dishes use familiar household portions like 1 roti, 1 katori, 1 bowl, piece, glass, ml or grams."}},{"@type":"Question","name":"Is Coach Novo AI optional?","acceptedAnswer":{"@type":"Answer","text":"Yes. Coach Novo stays off until you explicitly consent. Without it, the app tracks everything just as well."}},{"@type":"Question","name":"Can gym owners and coaches use Ignite Club for free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Core gym management, Live Member Pass check-ins, Coach Portal, churn risk scoring, daily briefs, and public SEO gym websites are free for gyms."}}]}</script>
   <style>
     :root {
-      --bg: #0a0a0b;
-      --surface: #131316;
-      --surface-2: #1b1b20;
-      --fg: #f6f4f0;
-      --muted: #aba9a4;
-      --subtle: #83817c;
-      --border: #24242a;
-      --primary: #c6431d;
-      --primary-hover: #d34c24;
-      --ember: #e2542c;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --info: #60a5fa;
-      --radius: 16px;
-      --header-bg: rgba(10, 10, 11, 0.88);
+      --cream: #fff8ef;
+      --paper: #fdf8f1;
+      --card: #ffffff;
+      --ink: #231a14;
+      --ink-soft: #3b2f26;
+      --dim: #7c6a5c;
+      --dim-soft: #9c8a7a;
+      --saff: #e2622b;
+      --saff-deep: #c6431d;
+      --saff-tint: #fbe7da;
+      --saff-line: #f2cfb8;
+      --green: #3f7d4e;
+      --gold: #c99a2e;
+      --line: #ede0ce;
+      --line-soft: #f4ead9;
+      --chat-bg: #fdf7ee;
+      --chip-hover: #fdf3e6;
+      --switch-off: #e6d8c6;
     }
-    html.light {
-      --bg: #ffffff;
-      --surface: #ffffff;
-      --surface-2: #f4f4f2;
-      --fg: #0a0a0a;
-      --muted: #5c5c5c;
-      --subtle: #767676;
-      --border: #e7e6e3;
-      --primary: #c6431d;
-      --primary-hover: #ad3817;
-      --ember: #b83a16;
-      --success: #16a34a;
-      --warning: #d97706;
-      --info: #2563eb;
-      --header-bg: rgba(255, 255, 255, 0.9);
-    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.6;
+      font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    h1, h2, h3, .brand-name, .ring-val, .plate-title, .stat-num {
+      font-family: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+    }
     a { color: inherit; text-decoration: none; }
-    .num { font-variant-numeric: tabular-nums; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    button { font: inherit; cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Header */
-    header {
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky glassmorphic cream nav */
+    .wk-nav {
       position: sticky; top: 0; z-index: 40;
-      background: var(--header-bg);
-      backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 248, 239, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(237, 224, 206, 0.7);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; height: 64px;
+    .wk-nav-in {
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 17px; letter-spacing: -0.02em; flex-shrink: 0;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
     .brand-mark {
-      width: 32px; height: 32px; border-radius: 10px;
-      background: var(--primary); color: #fff;
-      display: grid; place-items: center;
+      width: 30px; height: 30px; border-radius: 10px;
+      background: var(--saff); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 15px;
+      flex-shrink: 0;
     }
-    .nav-links {
-      display: flex; align-items: center; gap: 22px;
-      font-size: 14px; font-weight: 500; color: var(--muted);
+    .brand-name { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+    .wk-links { display: flex; align-items: center; gap: 26px; font-size: 13.5px; font-weight: 500; color: var(--dim); }
+    .wk-links a:hover { color: var(--ink); }
+    .wk-actions { display: flex; align-items: center; gap: 14px; }
+    .wk-signin { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+    .wk-signin:hover { color: var(--saff-deep); }
+    .wk-pill-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 38px; padding: 0 18px; border-radius: 999px;
+      background: var(--ink); color: var(--cream);
+      font-size: 13.5px; font-weight: 600; white-space: nowrap;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
     }
-    .nav-links a:hover { color: var(--fg); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .theme-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      height: 36px; padding: 0 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .theme-btn:hover { background: var(--surface-2); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 44px; padding: 0 20px; border-radius: 12px;
-      font-size: 14px; font-weight: 650; border: 1px solid transparent;
-      cursor: pointer; transition: transform .15s, background .15s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: var(--surface); color: var(--fg); border-color: var(--border); }
-    .btn-outline:hover { background: var(--surface-2); }
-    @media (max-width: 860px) { .nav-links { display: none; } }
-    @media (max-width: 460px) { .theme-label { display: none; } .nav-actions .btn-sm { padding: 0 11px; font-size: 12px; } }
+    .wk-pill-btn:hover { opacity: 0.92; }
+    .wk-pill-btn:active { transform: scale(0.98); }
 
     /* Hero */
-    .hero {
-      padding: 64px 0 56px;
-      background: radial-gradient(760px 420px at 84% 8%, rgba(226,84,44,0.16), transparent 60%);
+    .wk-hero { padding: 54px 0 64px; }
+    .wk-hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px; align-items: center;
     }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center;
-    }
-    .hero-grid > div { min-width: 0; }
-    .eyebrow-pill {
+    .wk-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 12px; font-weight: 600; color: var(--muted);
+      padding: 6px 13px; border-radius: 20px;
+      background: var(--card); border: 1px solid var(--line);
+      font-size: 12px; font-weight: 500; color: var(--dim);
+      margin-bottom: 20px;
     }
-    .dot-ember { width: 8px; height: 8px; border-radius: 999px; background: #e2542c; flex-shrink: 0; }
-    .dot-green { width: 8px; height: 8px; border-radius: 999px; background: #22c55e; flex-shrink: 0; }
-    h1 {
-      margin-top: 18px;
-      font-size: clamp(34px, 5.4vw, 56px);
-      line-height: 1.06; letter-spacing: -0.035em; font-weight: 850;
+    .wk-badge-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--green); flex-shrink: 0; }
+    .wk-hero h1 {
+      font-size: clamp(38px, 5.4vw, 62px);
+      font-weight: 700; line-height: 0.98; letter-spacing: -0.045em;
+      color: var(--ink);
     }
-    .hero-lead {
-      margin-top: 18px; font-size: 17px; color: var(--muted); max-width: 560px;
-    }
-    .cta-row {
-      margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px;
-    }
-    .store-links {
-      margin-top: 18px; display: flex; flex-wrap: wrap; gap: 16px;
-      font-size: 13px; font-weight: 600; color: var(--muted);
-    }
-    .store-links a { border-bottom: 1px solid var(--border); padding-bottom: 2px; }
-    .store-links a:hover { color: var(--fg); border-color: var(--ember); }
-
-    /* Anchored Dark Ember Preview Card (always crisp in BOTH All Black & Clean white) */
-    .preview-shell {
-      border: 1px solid var(--border); border-radius: 22px;
-      background: var(--surface); padding: 14px;
-    }
-    .preview-tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: var(--surface-2); padding: 4px; border-radius: 12px; margin-bottom: 12px;
-    }
-    .preview-tab {
-      border: 0; background: transparent; color: var(--muted);
-      font-size: 12px; font-weight: 650; padding: 8px 6px; border-radius: 9px;
-      cursor: pointer; transition: background .15s, color .15s;
-    }
-    .preview-tab.active { background: var(--surface); color: var(--fg); }
-    .ember-hero {
-      background: radial-gradient(ellipse at 88% 12%, rgba(226,84,44,0.24), transparent 58%), #111114;
-      color: #f6f4f0; border: 1px solid #26262c; border-radius: 18px; padding: 20px;
-    }
-    .mock-pane { display: none; }
-    .mock-pane.active { display: block; }
-    .mock-top {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.08em;
-      color: #aba9a4;
-    }
-    .mock-kcal { font-size: 38px; font-weight: 850; letter-spacing: -0.03em; line-height: 1; margin-top: 12px; color: #f6f4f0; }
-    .mock-sub { font-size: 12px; color: #aba9a4; margin-left: 6px; font-weight: 500; }
-    .bar-bg { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.12); overflow: hidden; margin-top: 14px; }
-    .bar-fill { height: 100%; border-radius: 999px; background: #e2542c; }
-    .macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .macro-lbl { font-size: 10px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: #aba9a4; }
-    .macro-val { font-size: 12px; font-weight: 700; color: #f6f4f0; margin-top: 2px; }
-    .macro-val span { color: #83817c; font-weight: 400; }
-    .mock-card {
-      margin-top: 12px; border: 1px solid #26262c; background: rgba(255,255,255,0.03);
-      border-radius: 12px; padding: 12px; font-size: 12px; color: #f6f4f0;
-    }
-    .mock-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 8px 0; border-bottom: 1px solid #222228; font-size: 12px;
-    }
-    .mock-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .mock-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
-    }
-    .badge-ember { background: rgba(226,84,44,0.18); color: #f29a80; }
-    .badge-green { background: rgba(34,197,94,0.16); color: #86efac; }
-    .badge-amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .mock-cta {
-      margin-top: 14px; display: flex; align-items: center; justify-content: center;
-      height: 40px; border-radius: 10px; background: #c6431d; color: #fff;
-      font-size: 13px; font-weight: 650;
-    }
-    .mock-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .mock-kpi {
-      border: 1px solid #26262c; background: #16161a; border-radius: 12px; padding: 12px;
-    }
-    .mock-kpi .k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #aba9a4; }
-    .mock-kpi .v { font-size: 22px; font-weight: 850; color: #f6f4f0; margin-top: 2px; }
-    .mock-kpi .s { font-size: 11px; color: #83817c; }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .mini-chip {
-      padding: 4px 9px; border-radius: 999px; font-size: 11px;
-      background: #1b1b20; border: 1px solid #2b2b33; color: #d6d3cd;
+    .wk-hero h1 span { color: var(--saff); display: block; margin-top: 2px; }
+    .wk-sub {
+      margin-top: 20px; max-width: 470px;
+      font-size: 15.5px; line-height: 1.62; color: #5c4a3d;
     }
 
-    /* Sections */
-    section.block { padding: 64px 0; border-top: 1px solid var(--border); }
-    .sec-eyebrow {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em;
-      color: var(--ember);
+    /* Interactive search */
+    .wk-search-wrap { position: relative; margin-top: 26px; max-width: 450px; }
+    .wk-field {
+      display: flex; align-items: center; gap: 10px;
+      height: 54px; padding: 0 14px 0 16px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
     }
-    h2 {
-      margin-top: 8px; font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.12; letter-spacing: -0.028em; font-weight: 850;
+    .wk-field:focus-within {
+      border-color: var(--saff);
+      box-shadow: 0 0 0 3px rgba(226, 98, 43, 0.14);
     }
-    .sec-sub { margin-top: 10px; color: var(--muted); max-width: 640px; font-size: 15px; }
+    .wk-field svg { width: 17px; height: 17px; color: var(--dim-soft); flex-shrink: 0; }
+    .wk-field input {
+      flex: 1; min-width: 0; border: 0; background: transparent; outline: 0;
+      font: inherit; font-size: 14.5px; color: var(--ink);
+    }
+    .wk-field input::placeholder { color: #a08d7c; }
+    .wk-kbd {
+      padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line);
+      background: var(--cream); color: var(--dim-soft);
+      font-size: 11px; font-weight: 600; flex-shrink: 0;
+    }
+    .wk-results {
+      position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 30;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 6px; box-shadow: 0 14px 36px rgba(35, 26, 20, 0.08);
+      max-height: 290px; overflow-y: auto; display: none;
+    }
+    .wk-results.open { display: block; }
+    .wk-res-row {
+      width: 100%; border: 0; background: transparent; text-align: left;
+      padding: 10px 12px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: background 140ms ease-out;
+    }
+    .wk-res-row:hover { background: var(--chip-hover); }
+    .wk-res-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .wk-res-meta { font-size: 12px; color: var(--dim); margin-top: 1px; }
+    .wk-res-right { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .wk-res-kcal { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+    .wk-add-dot {
+      width: 26px; height: 26px; border-radius: 999px;
+      border: 1px solid var(--saff-line); background: var(--cream); color: var(--saff);
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;
+    }
+    .wk-res-row:hover .wk-add-dot { background: var(--saff); color: #fff; border-color: var(--saff); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 28px; }
-    .card {
-      border: 1px solid var(--border); background: var(--surface);
-      border-radius: var(--radius); padding: 22px; min-width: 0;
+    .wk-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 22px; }
+    .wk-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 46px; padding: 0 22px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--line);
+      color: var(--ink); font-size: 14px; font-weight: 600;
+      box-shadow: 0 1px 2px rgba(35, 26, 20, 0.04);
+      transition: background 160ms ease-out, border-color 160ms ease-out, transform 160ms ease-out;
     }
-    .card h3 { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; margin-top: 10px; }
-    .card p { font-size: 14px; color: var(--muted); margin-top: 6px; }
-    .card ul { margin-top: 14px; list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--muted); }
-    .card li { display: flex; align-items: flex-start; gap: 8px; }
-    .card li::before { content: "•"; color: var(--ember); font-weight: 900; line-height: 1.4; }
-    .role-tag {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      background: var(--surface-2); color: var(--fg); border: 1px solid var(--border);
+    .wk-btn:hover { background: var(--chip-hover); border-color: #e3cdb2; }
+    .wk-btn:active { transform: scale(0.98); }
+    .wk-btn-dark { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+    .wk-btn-dark:hover { background: #36281f; border-color: #36281f; }
+    .wk-link-u { font-size: 14px; font-weight: 600; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+    .wk-link-u:hover { border-color: var(--ink); color: var(--ink); }
+    .wk-hint { margin-top: 14px; font-size: 12px; color: var(--dim-soft); }
+
+    /* Interactive Today so far plate */
+    .wk-plate {
+      background: var(--card); border: 1px solid var(--line); border-radius: 26px;
+      padding: 22px 24px 20px;
+      box-shadow: 0 18px 44px -24px rgba(35, 26, 20, 0.16);
     }
-    .card-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--ember);
+    .plate-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .plate-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .plate-meta { font-size: 12px; color: var(--dim-soft); margin-top: 2px; }
+    .day-pills { display: inline-flex; align-items: center; gap: 2px; }
+    .day-btn {
+      width: 26px; height: 26px; border-radius: 8px; border: 0;
+      background: transparent; color: var(--dim);
+      font-size: 12px; font-weight: 600;
+      transition: background 140ms ease-out, color 140ms ease-out;
+    }
+    .day-btn:hover { background: var(--chip-hover); color: var(--ink); }
+    .day-btn.active { background: var(--ink); color: var(--cream); }
+
+    .rings-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin: 20px 0 18px;
+    }
+    .ring-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .ring-box { position: relative; width: 82px; height: 82px; }
+    .ring-box svg { width: 82px; height: 82px; transform: rotate(-90deg); }
+    .ring-box circle.arc { transition: stroke-dasharray 320ms ease-out; }
+    .ring-val {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink);
+    }
+    .ring-lbl { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim-soft); }
+
+    .meal-list { max-height: 228px; overflow-y: auto; border-top: 1px solid var(--line-soft); }
+    .meal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 0; border-bottom: 1px solid var(--line-soft);
+    }
+    .meal-row:last-child { border-bottom: 0; }
+    .meal-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .meal-unit { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim-soft); margin-top: 2px; }
+    .meal-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .meal-kcal { font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .meal-del {
+      width: 22px; height: 22px; border-radius: 8px; border: 0;
+      background: transparent; color: var(--dim-soft); font-size: 14px; line-height: 1;
+      opacity: 0.45; transition: opacity 140ms ease-out, background 140ms ease-out, color 140ms ease-out;
+    }
+    .meal-row:hover .meal-del, .meal-del:focus { opacity: 1; background: var(--saff-tint); color: var(--saff-deep); }
+    .meal-empty { padding: 18px 0; text-align: center; font-size: 13px; color: var(--dim-soft); }
+
+    .plate-foot {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft);
+    }
+    .foot-lbl { font-size: 9.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim-soft); }
+    .foot-val { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Bands */
+    .wk-band { padding: 54px 0; border-top: 1px solid var(--line); }
+    .wk-band-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+      margin-bottom: 24px;
+    }
+    .wk-band-head h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.035em; color: var(--ink); }
+    .wk-band-tag {
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--dim-soft); white-space: nowrap;
     }
 
-    /* Trust Strip */
-    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
-    .trust-item {
-      border: 1px solid var(--border); background: var(--surface);
-      border-radius: 14px; padding: 18px;
+    /* 4-col tiles */
+    .wk-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .wk-tile {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 6px;
+      transition: border-color 160ms ease-out;
     }
-    .trust-item strong { display: block; font-size: 14px; margin-bottom: 4px; }
-    .trust-item span { font-size: 13px; color: var(--muted); }
+    .wk-tile:hover { border-color: #e3cdb2; }
+    .tile-eyebrow {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--dim-soft);
+    }
+    .wk-tile h3 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin-top: 2px; }
+    .wk-tile p { font-size: 12.8px; line-height: 1.55; color: var(--dim); }
+    .wk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .wk-chip {
+      padding: 4px 10px; border-radius: 20px;
+      background: var(--cream); border: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 600; color: var(--ink-soft);
+    }
 
-    /* FAQ */
-    .faq-list { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
-    details.faq {
-      border: 1px solid var(--border); background: var(--surface);
-      border-radius: 14px; padding: 16px 20px;
+    /* Coach Novo Consent Card */
+    .wk-novo {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 32px; align-items: center;
     }
-    details.faq summary {
-      list-style: none; cursor: pointer; font-weight: 700; font-size: 15px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    .novo-copy p { font-size: 14px; line-height: 1.65; color: #5c4a3d; max-width: 400px; }
+    .novo-switches { margin-top: 22px; border-top: 1px solid var(--line-soft); }
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 13px 0; border-bottom: 1px solid var(--line-soft);
+      font-size: 13.5px; font-weight: 500; color: var(--ink);
     }
-    details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after { content: "+"; color: var(--ember); font-size: 20px; font-weight: 600; flex-shrink: 0; }
-    details.faq[open] summary::after { content: "−"; }
-    details.faq p { margin-top: 10px; font-size: 14px; color: var(--muted); max-width: 780px; }
+    .switch-row.dimmed { color: var(--dim-soft); }
+    .wk-switch {
+      position: relative; width: 42px; height: 24px; border-radius: 999px; border: 0;
+      background: var(--switch-off); flex-shrink: 0;
+      transition: background 180ms ease-out;
+    }
+    .wk-switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 18px; height: 18px; border-radius: 999px; background: #fff;
+      box-shadow: 0 1px 2px rgba(35, 26, 20, 0.16);
+      transition: transform 180ms ease-out;
+    }
+    .wk-switch[aria-checked="true"] { background: var(--saff); }
+    .wk-switch[aria-checked="true"]::after { transform: translateX(18px); }
+    .wk-switch:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Final CTA */
-    .final-cta {
-      border-radius: 22px; padding: 40px 28px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    .wk-chat {
+      background: var(--chat-bg); border: 1px solid var(--line-soft); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: opacity 220ms ease-out;
     }
-    .final-cta h2 { margin-top: 0; color: #f6f4f0; font-size: clamp(24px, 3vw, 34px); }
-    .final-cta p { margin-top: 8px; color: #aba9a4; font-size: 15px; max-width: 540px; }
+    .wk-chat.off { opacity: 0.42; }
+    .chat-eyebrow {
+      font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--dim-soft);
+    }
+    .wk-bubble {
+      padding: 12px 15px; border-radius: 12px; font-size: 13.5px; line-height: 1.5;
+    }
+    .wk-bubble.user {
+      align-self: flex-end; max-width: 88%;
+      background: var(--ink); color: var(--cream);
+    }
+    .wk-bubble.ai {
+      align-self: flex-start; max-width: 94%;
+      background: var(--card); border: 1px solid var(--line); color: var(--ink-soft);
+    }
+    .wk-chat-status { font-size: 11.5px; color: var(--dim-soft); display: none; }
+    .wk-chat.off .wk-chat-status { display: block; }
+
+    /* Band 03 — For gyms & coaches */
+    .wk-gyms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .wk-gym-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 160ms ease-out;
+    }
+    .wk-gym-card:hover { border-color: var(--saff-line); }
+    .wk-gym-card h3 { font-size: 17px; font-weight: 700; color: var(--ink); }
+    .wk-gym-card p { font-size: 13.5px; color: var(--dim); line-height: 1.55; flex: 1; }
+    .wk-card-link {
+      margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--saff-deep);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .wk-card-link:hover { text-decoration: underline; }
+
+    /* Closing CTA */
+    .wk-close {
+      padding: 58px 0; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .wk-close h2 {
+      font-size: clamp(24px, 3.2vw, 34px); font-weight: 700; line-height: 1.08;
+      letter-spacing: -0.04em; max-width: 440px; color: var(--ink);
+    }
+    .wk-close-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 
     /* Footer */
-    footer {
-      border-top: 1px solid var(--border); padding: 40px 0 56px;
-      font-size: 13px; color: var(--muted);
+    .wk-footer { border-top: 1px solid var(--line); padding: 26px 0 36px; }
+    .wk-foot-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--dim-soft);
     }
-    .foot-grid {
-      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px;
+    .wk-foot-links {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-soft);
+      display: flex; flex-wrap: wrap; gap: 14px 20px; font-size: 12.5px; color: var(--dim);
     }
-    .foot-grid h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg); margin-bottom: 10px; }
-    .foot-grid ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .foot-grid a:hover { color: var(--fg); }
-    .foot-bottom {
-      margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px;
-    }
+    .wk-foot-links a:hover { color: var(--ink); text-decoration: underline; }
 
-    @media (max-width: 960px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .trust-grid { grid-template-columns: repeat(2, 1fr); }
-      .foot-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Toast */
+    .wk-toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 60;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink); color: var(--cream);
+      padding: 10px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      opacity: 0; pointer-events: none;
+      transition: opacity 220ms ease-out, transform 220ms ease-out;
+      box-shadow: 0 10px 26px rgba(35, 26, 20, 0.2);
+    }
+    .wk-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .wk-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .wk-tiles { grid-template-columns: repeat(2, 1fr); }
+      .wk-novo { grid-template-columns: 1fr; }
+      .wk-gyms-grid { grid-template-columns: 1fr; }
+      .wk-links { display: none; }
     }
     @media (max-width: 560px) {
-      .hero { padding: 40px 0 44px; }
-      section.block { padding: 48px 0; }
-      .grid-2, .trust-grid, .foot-grid { grid-template-columns: 1fr; }
-      .final-cta { padding: 28px 20px; }
+      .wrap { padding: 0 16px; }
+      .wk-hero { padding: 34px 0 44px; }
+      .wk-tiles { grid-template-columns: 1fr; }
+      .wk-plate { padding: 18px 16px 16px; border-radius: 22px; }
+      .wk-novo { padding: 20px 18px; }
+      .ring-box, .ring-box svg { width: 72px; height: 72px; }
+      .wk-signin { display: none; }
+      .wk-band { padding: 40px 0; }
+      .wk-band-head { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
+  <nav class="wk-nav">
+    <div class="wrap wk-nav-in">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5-2.5 5-2.5 8a4.5 4.5 0 0 0 9 0c0-2-1-4-2.5-5.5C15 8 13.5 9 12 3Z"/><path d="M12 12c-1 1-1.5 2-1.5 3a2.5 2.5 0 0 0 5 0c0-1.5-1-2.5-3.5-3Z"/></svg>
-        </span>
-        <span>Ignite Club</span>
+        <span class="brand-mark" aria-hidden="true">I</span>
+        <span class="brand-name">Ignite Club</span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#roles">Platform</a>
-        <a href="#gyms">For Gyms</a>
-        <a href="#privacy">Privacy</a>
-        <a href="https://app.igniteclub.novoraft.com/gyms/">Gym Directory</a>
-        <a href="/support.html">Support</a>
-      </nav>
-      <div class="nav-actions">
-        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-          <span id="themeIcon">☀</span>
-          <span class="theme-label" id="themeText">Clean white</span>
-        </button>
-        <a class="btn btn-sm btn-primary" href="https://app.igniteclub.novoraft.com/">Open App</a>
+      <div class="wk-links">
+        <a href="#food">Food</a>
+        <a href="#food">Workouts</a>
+        <a href="#coach-novo">Coach Novo</a>
+        <a href="#for-gyms">For gyms</a>
+      </div>
+      <div class="wk-actions">
+        <a class="wk-signin" href="https://app.igniteclub.novoraft.com/">Sign in</a>
+        <a class="wk-pill-btn" href="https://app.igniteclub.novoraft.com/">Open the app</a>
       </div>
     </div>
-  </header>
+  </nav>
 
   <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
+    <section class="wk-hero">
+      <div class="wrap wk-hero-grid">
         <div>
-          <div class="eyebrow-pill">
-            <span class="dot-ember" aria-hidden="true"></span>
-            Web · iOS · Android · Free for Members, Coaches &amp; Gyms
+          <div class="wk-badge">
+            <span class="wk-badge-dot" aria-hidden="true"></span>
+            <span>Free · no account needed</span>
           </div>
-          <h1>Track every rep &amp; meal. Run your entire gym on one platform.</h1>
-          <p class="hero-lead">
-            A calm, high-contrast fitness tracker for Indian and global meals, 910+ exercises, and optional Coach Novo AI — connected to a free Gym Admin portal, Coach Copilot, live check-in passes, and your gym’s own public website.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="https://app.igniteclub.novoraft.com/">Open Web App →</a>
-            <a class="btn btn-outline" href="https://app.igniteclub.novoraft.com/admin/">Enroll Your Gym Free</a>
+          <h1>Real Indian food.<span>Real numbers.</span></h1>
+          <p class="wk-sub">Poha, rajma, a katori of dal. Log what you actually ate and see calories, protein and trends without weighing anything.</p>
+
+          <div class="wk-search-wrap" id="searchWrap">
+            <div class="wk-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="foodSearch" type="text" placeholder="Search poha, rajma, biryani, paneer…" autocomplete="off" aria-label="Search Indian and global foods" />
+              <span class="wk-kbd">⌘K</span>
+            </div>
+            <div class="wk-results" id="foodResults" role="listbox" aria-label="Food suggestions"></div>
           </div>
-          <div class="store-links">
-            <a href="https://apps.apple.com/app/id6786595576">Download on App Store</a>
-            <a href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness">Get it on Google Play</a>
-            <a href="https://app.igniteclub.novoraft.com/gyms/">Browse nearby gyms</a>
+
+          <div class="wk-cta-row">
+            <a class="wk-btn" href="https://app.igniteclub.novoraft.com/">Start logging free</a>
+            <a class="wk-link-u" href="#get-app">Get the app</a>
           </div>
+          <p class="wk-hint">Type &ldquo;poha&rdquo; above, then tap it to see today&rsquo;s numbers move.</p>
         </div>
 
-        <div class="preview-shell" aria-label="Interactive Ignite Club preview">
-          <div class="preview-tabs" role="tablist">
-            <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-tab="member">Member Today</button>
-            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-tab="coach">Coach Portal</button>
-            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-tab="admin">Gym Front Desk</button>
+        <div class="wk-plate" aria-label="Interactive daily nutrition preview">
+          <div class="plate-top">
+            <div>
+              <div class="plate-title">Today so far</div>
+              <div class="plate-meta" id="plateMeta">Wed 24 Dec · 18-day streak</div>
+            </div>
+            <div class="day-pills" id="dayPills" role="tablist" aria-label="Day of week"></div>
           </div>
 
-          <div class="ember-hero">
-            <!-- Member Tab -->
-            <div class="mock-pane active" data-pane="member">
-              <div class="mock-top">
-                <span>Today · Good morning, Rahul</span>
-                <span class="mock-badge badge-ember">12-day streak</span>
+          <div class="rings-row">
+            <div class="ring-item">
+              <div class="ring-box">
+                <svg viewBox="0 0 84 84">
+                  <circle cx="42" cy="42" r="35" fill="none" stroke="#f4ead9" stroke-width="7"></circle>
+                  <circle id="ringKcalArc" class="arc" cx="42" cy="42" r="35" fill="none" stroke="#e2622b" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 220"></circle>
+                </svg>
+                <div class="ring-val tabular" id="ringKcalVal">800</div>
               </div>
-              <div class="mock-kcal num">1,240<span class="mock-sub">of 1,840 kcal eaten</span></div>
-              <div class="bar-bg"><div class="bar-fill" style="width:67%"></div></div>
-              <div class="macros num">
-                <div>
-                  <div class="macro-lbl">Protein</div>
-                  <div class="macro-val">62 <span>/ 130 g</span></div>
-                  <div class="bar-bg" style="margin-top:6px"><div class="bar-fill" style="width:48%;background:#60a5fa"></div></div>
-                </div>
-                <div>
-                  <div class="macro-lbl">Carbs</div>
-                  <div class="macro-val">148 <span>/ 180 g</span></div>
-                  <div class="bar-bg" style="margin-top:6px"><div class="bar-fill" style="width:82%;background:#22c55e"></div></div>
-                </div>
-                <div>
-                  <div class="macro-lbl">Fat</div>
-                  <div class="macro-val">38 <span>/ 55 g</span></div>
-                  <div class="bar-bg" style="margin-top:6px"><div class="bar-fill" style="width:69%;background:#f59e0b"></div></div>
-                </div>
-              </div>
-              <div class="mock-card">
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#e2542c;margin-bottom:4px">Coach Novo</div>
-                <div style="color:#d6d3cd">You are 68 g short on protein today. Paneer, dal + curd, or whey with dinner closes the gap cleanly.</div>
-              </div>
-              <div style="margin-top:10px">
-                <div class="mock-row"><span>Poha, 1 bowl <span style="color:#83817c">· Breakfast</span></span><span class="num" style="font-weight:700">210 kcal</span></div>
-                <div class="mock-row"><span>Roti × 2, Lentil dal <span style="color:#83817c">· Lunch</span></span><span class="num" style="font-weight:700">480 kcal</span></div>
-              </div>
-              <a class="mock-cta" href="https://app.igniteclub.novoraft.com/">+ Log a meal</a>
+              <div class="ring-lbl">Kcal</div>
             </div>
-
-            <!-- Coach Tab -->
-            <div class="mock-pane" data-pane="coach">
-              <div class="mock-top">
-                <span>Coach Portal · Morning Queue</span>
-                <span class="mock-badge badge-amber">3 to message</span>
+            <div class="ring-item">
+              <div class="ring-box">
+                <svg viewBox="0 0 84 84">
+                  <circle cx="42" cy="42" r="35" fill="none" stroke="#f4ead9" stroke-width="7"></circle>
+                  <circle id="ringProArc" class="arc" cx="42" cy="42" r="35" fill="none" stroke="#3f7d4e" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 220"></circle>
+                </svg>
+                <div class="ring-val tabular" id="ringProVal">35</div>
               </div>
-              <div class="mock-card" style="margin-top:12px">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                  <strong style="font-size:13px">Pre-Session Brief (14d)</strong>
-                  <span style="font-size:11px;color:#83817c">Consented only</span>
-                </div>
-                <div style="margin-top:8px;color:#d6d3cd;font-size:12px">
-                  6 gym visits · 4 workouts · Protein avg 85/140g · Weight −1.5 kg
-                </div>
-                <div style="margin-top:8px;font-size:11px;color:#f29a80">
-                  Ask today: No lower-body exercises logged in 14 days — knee fatigue or ready for light legs?
-                </div>
-              </div>
-              <div class="mock-card">
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#e2542c;margin-bottom:4px">Plan in 1 line</div>
-                <div style="color:#aba9a4;font-style:italic">“Lose 6kg in 3 months, knee pain, vegetarian”</div>
-                <div class="chip-row">
-                  <span class="mini-chip">Fat loss</span>
-                  <span class="mini-chip">Vegetarian</span>
-                  <span class="mini-chip">Knee-safe</span>
-                  <span class="mini-chip num">1,850 kcal · 145g P</span>
-                </div>
-              </div>
-              <div style="margin-top:12px;font-size:11px;color:#aba9a4;font-weight:600">Ask Your Clients</div>
-              <div class="chip-row">
-                <span class="mini-chip">Who skipped legs in 3 weeks?</span>
-                <span class="mini-chip">Who logged nothing this week?</span>
-                <span class="mini-chip">Low on protein?</span>
-              </div>
+              <div class="ring-lbl">Protein</div>
             </div>
+            <div class="ring-item">
+              <div class="ring-box">
+                <svg viewBox="0 0 84 84">
+                  <circle cx="42" cy="42" r="35" fill="none" stroke="#f4ead9" stroke-width="7"></circle>
+                  <circle id="ringCarbArc" class="arc" cx="42" cy="42" r="35" fill="none" stroke="#c99a2e" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 220"></circle>
+                </svg>
+                <div class="ring-val tabular" id="ringCarbVal">92</div>
+              </div>
+              <div class="ring-lbl">Carbs</div>
+            </div>
+          </div>
 
-            <!-- Admin Tab -->
-            <div class="mock-pane" data-pane="admin">
-              <div class="mock-top">
-                <span>Iron Yard · Front Desk</span>
-                <span class="mock-badge badge-green"><span class="dot-green"></span>Live · Door Open</span>
-              </div>
-              <div class="mock-kpi-grid num">
-                <div class="mock-kpi" style="border-color:rgba(226,84,44,0.45)">
-                  <div class="k">Checked in today</div>
-                  <div class="v">18 <span style="font-size:13px;color:#83817c;font-weight:500">of 128</span></div>
-                  <div class="s" style="color:#e2542c">Live Pass &amp; Trial Desk</div>
-                </div>
-                <div class="mock-kpi">
-                  <div class="k">Collected (30d)</div>
-                  <div class="v" style="color:#86efac">₹48,600</div>
-                  <div class="s">0% fee deducted from gym</div>
-                </div>
-              </div>
-              <div class="mock-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
-                  <strong style="font-size:12px">Today’s Brief — Top Calls</strong>
-                  <span class="mock-badge badge-ember">Copy Brief</span>
-                </div>
-                <div class="mock-row">
-                  <span><strong>Priya N.</strong> <span style="color:#83817c">· New trial lead</span></span>
-                  <span class="mock-badge badge-green">WhatsApp</span>
-                </div>
-                <div class="mock-row">
-                  <span><strong>Asha K.</strong> <span style="color:#83817c">· Ends in 4d (18 visits)</span></span>
-                  <span class="mock-badge badge-amber">Renew</span>
-                </div>
-                <div class="mock-row">
-                  <span><strong>Kabir R.</strong> <span style="color:#83817c">· Silent 8d · Churn 68</span></span>
-                  <span class="mock-badge badge-ember">Call</span>
-                </div>
-              </div>
+          <div class="meal-list" id="mealList"></div>
+
+          <div class="plate-foot">
+            <div>
+              <div class="foot-lbl">Protein left</div>
+              <div class="foot-val tabular" id="footProLeft">95 g</div>
+            </div>
+            <div>
+              <div class="foot-lbl">Calories left</div>
+              <div class="foot-val tabular" id="footKcalLeft">1,040</div>
+            </div>
+            <div>
+              <div class="foot-lbl">Steps</div>
+              <div class="foot-val tabular" id="footSteps">9,200</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="roles">
+    <section class="wk-band" id="food">
       <div class="wrap">
-        <div class="sec-eyebrow">One platform, three dedicated portals</div>
-        <h2>Built for the floor, not spreadsheets.</h2>
-        <p class="sec-sub">Whether you train solo, coach 40 clients, or run a multi-branch gym, every role gets its own focused workspace with strict privacy boundaries.</p>
-
-        <div class="grid-3">
-          <div class="card">
-            <span class="role-tag">Members &amp; Solo</span>
-            <h3>Log faster. Own your data.</h3>
-            <p>Full daily tracking with or without a gym membership. Indian household portions (katori, roti, bowl, glass) plus global foods.</p>
-            <ul>
-              <li>Calories, macros, fibre, vitamins &amp; minerals</li>
-              <li>910+ exercise library with PRs &amp; rest timers</li>
-              <li>Hydration, weight trends &amp; daily streaks</li>
-              <li>Optional Coach Novo AI after explicit consent</li>
-              <li>Live 6-digit Member Pass for front-desk check-in</li>
-            </ul>
-            <a class="card-link" href="https://app.igniteclub.novoraft.com/">Start tracking free →</a>
+        <div class="wk-band-head">
+          <h2>Portions India actually uses</h2>
+          <span class="wk-band-tag">01 — Database</span>
+        </div>
+        <div class="wk-tiles">
+          <div class="wk-tile">
+            <span class="tile-eyebrow">Units</span>
+            <h3>Roti, katori, bowl</h3>
+            <p>Log the way you serve. No scale, no gram conversion before dinner.</p>
+            <div class="wk-chips">
+              <span class="wk-chip">1 roti</span>
+              <span class="wk-chip">1 katori</span>
+              <span class="wk-chip">1 bowl</span>
+            </div>
           </div>
-
-          <div class="card">
-            <span class="role-tag">Coaches</span>
-            <h3>Walk onto the floor knowing.</h3>
-            <p>Actionable coaching tools built right on top of verified check-ins and strictly consented client logs — zero fee distractions.</p>
-            <ul>
-              <li><strong>Morning Queue:</strong> ranked clients + draft follow-up</li>
-              <li><strong>Pre-Session Brief (14d):</strong> stats + 3 questions to ask</li>
-              <li><strong>Plan in 1 line:</strong> joint-safe split &amp; macro draft</li>
-              <li><strong>Ask Your Clients:</strong> plain-English client search</li>
-              <li>Coaches never see member fees, dues, or payouts</li>
-            </ul>
-            <a class="card-link" href="https://app.igniteclub.novoraft.com/coach-portal/">Open Coach Portal →</a>
+          <div class="wk-tile">
+            <span class="tile-eyebrow">Coverage</span>
+            <h3>Indian + global</h3>
+            <p>Home food and restaurant dishes alongside global foods, macros per meal.</p>
           </div>
-
-          <div class="card" id="gyms">
-            <span class="role-tag">Gym Owners</span>
-            <h3>Free gym software &amp; website.</h3>
-            <p>Enroll members, catch churn early, collect renewals with 0% gym fee, and turn every Instagram link into walk-in leads.</p>
-            <ul>
-              <li><strong>Today’s Brief:</strong> 8 AM pulse + top 3 calls + Copy Brief</li>
-              <li><strong>Churn Risk Score:</strong> catches week-1 no-shows &amp; fades</li>
-              <li><strong>Personalized Renewals:</strong> real visits &amp; progress pitch</li>
-              <li><strong>Public Gym Website:</strong> SEO page + QR reception poster</li>
-              <li>Paid &amp; Free (₹0) plans, CSV exports &amp; receipts</li>
-            </ul>
-            <a class="card-link" href="https://app.igniteclub.novoraft.com/admin/">Enroll your gym free →</a>
+          <div class="wk-tile">
+            <span class="tile-eyebrow">Beyond calories</span>
+            <h3>Protein, carbs, fat</h3>
+            <p>Tracked against your own targets, with a weekly average that does not lie.</p>
+          </div>
+          <div class="wk-tile">
+            <span class="tile-eyebrow">Workouts</span>
+            <h3>910+ exercises</h3>
+            <p>Guided plans or your own routines, with sets, reps and demos.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="privacy">
+    <section class="wk-band" id="coach-novo">
       <div class="wrap">
-        <div class="sec-eyebrow">Privacy by design</div>
-        <h2>Your health logs belong to you — always.</h2>
-        <p class="sec-sub">Joining a gym or working with a coach never automatically exposes your personal diary.</p>
-
-        <div class="trust-grid">
-          <div class="trust-item">
-            <strong>Sharing OFF by default</strong>
-            <span>Workouts, Nutrition, Water, and Body Weight stay private until you toggle each category on.</span>
+        <div class="wk-band-head">
+          <h2>Coach Novo is optional</h2>
+          <span class="wk-band-tag">02 — Consent</span>
+        </div>
+        <div class="wk-novo">
+          <div class="novo-copy">
+            <p>Turn it on and it reads only the logs you choose to share. Leave it off and the app tracks just as well, entirely on your device.</p>
+            <div class="novo-switches">
+              <div class="switch-row">
+                <span>Coach Novo</span>
+                <button type="button" class="wk-switch" id="toggleNovo" role="switch" aria-checked="true" aria-label="Toggle Coach Novo"></button>
+              </div>
+              <div class="switch-row" id="shareRow">
+                <span>Meals and workouts shared with AI</span>
+                <button type="button" class="wk-switch" id="toggleShare" role="switch" aria-checked="true" aria-label="Toggle sharing meals and workouts with AI"></button>
+              </div>
+            </div>
           </div>
-          <div class="trust-item">
-            <strong>Pre-join history control</strong>
-            <span>Choose per gym whether to share activity logged before joining or only from your start date onward.</span>
-          </div>
-          <div class="trust-item">
-            <strong>Strict coach isolation</strong>
-            <span>Coaches see only assigned clients and consented routines. Member fees and dues stay admin-only.</span>
-          </div>
-          <div class="trust-item">
-            <strong>Delete anytime</strong>
-            <span>Export your backup or permanently delete your account and synced cloud data in one flow.</span>
+          <div class="wk-chat" id="novoChat">
+            <span class="chat-eyebrow">Coach Novo</span>
+            <div class="wk-bubble user">Stuck at the same weight for two weeks. What changes?</div>
+            <div class="wk-bubble ai">You&rsquo;re 95 g short on protein today. Paneer, dal + curd closes the gap cleanly.</div>
+            <span class="wk-chat-status">Coach Novo is paused. Everything stays on your device.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="block" id="faq">
+    <section class="wk-band" id="for-gyms">
       <div class="wrap">
-        <div class="sec-eyebrow">Common questions</div>
-        <h2>Quick answers before you jump in.</h2>
-
-        <div class="faq-list">
-          <details class="faq" open>
-            <summary>Can I use Ignite Club if I don’t belong to a gym?</summary>
-            <p>Yes. Solo athletes get full calorie, macro, micronutrient, hydration, body weight, workout tracking, and optional Coach Novo AI without enrolling in any gym.</p>
-          </details>
-          <details class="faq">
-            <summary>Is Ignite Club really free for gym owners?</summary>
-            <p>Yes. Creating your gym, managing plans (including ₹0 Free plans), Live Pass check-ins, 1-day guest trial passes, Coach Portal, churn scoring, daily briefs, and your public gym website are free. On optional online renewals, 100% of your plan price settles to your gym while members pay a small platform fee.</p>
-          </details>
-          <details class="faq">
-            <summary>Do gyms get their own public website?</summary>
-            <p>Yes. Every gym gets a clean, SEO-ready public page under <code>app.igniteclub.novoraft.com/g/&lt;your-gym&gt;</code> with amenities, equipment, coaches, photos, plans, lead/trial enrollment forms, and a downloadable QR reception poster.</p>
-          </details>
-          <details class="faq">
-            <summary>What happens when I use Coach Novo AI?</summary>
-            <p>Coach Novo stays off until you explicitly opt in. Once enabled, your message and a compact summary of relevant fitness logs are sent via our proxy to Google Gemini without your name, email, or account ID.</p>
-          </details>
-          <details class="faq">
-            <summary>Where is Ignite Club available?</summary>
-            <p>Ignite Club runs on Web (<a href="https://app.igniteclub.novoraft.com/" style="color:var(--ember);text-decoration:underline">app.igniteclub.novoraft.com</a>), iOS (App Store), and Android (Google Play). Web has zero third-party ads.</p>
-          </details>
+        <div class="wk-band-head">
+          <h2>Also built for coaches and gyms</h2>
+          <span class="wk-band-tag">03 — Platform</span>
+        </div>
+        <div class="wk-gyms-grid">
+          <div class="wk-gym-card">
+            <span class="tile-eyebrow">Gym Owners</span>
+            <h3>Run your gym free</h3>
+            <p>Live 6-digit Member Pass check-ins, single-use trial passes, Churn Risk Score, 8 AM daily brief, and your own public SEO gym website with QR poster.</p>
+            <a class="wk-card-link" href="https://app.igniteclub.novoraft.com/admin/">Enroll your gym free →</a>
+          </div>
+          <div class="wk-gym-card">
+            <span class="tile-eyebrow">Coaches</span>
+            <h3>Morning Queue &amp; briefs</h3>
+            <p>14-day pre-session briefs, Plan in 1 line, Ask Your Clients search, and strict fee isolation. Member workouts and macros appear only with opt-in consent.</p>
+            <a class="wk-card-link" href="https://app.igniteclub.novoraft.com/coach-portal/">Open Coach Portal →</a>
+          </div>
+          <div class="wk-gym-card">
+            <span class="tile-eyebrow">Directory</span>
+            <h3>Browse local gyms</h3>
+            <p>Compare independent training floors, amenities, coaches and transparent membership plans — then book a free trial directly.</p>
+            <a class="wk-card-link" href="https://app.igniteclub.novoraft.com/gyms/">Explore Gym Directory →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="block" style="border-top:0;padding-top:16px">
-      <div class="wrap">
-        <div class="ember-hero final-cta">
-          <div>
-            <h2>Ready to train smarter or modernize your gym?</h2>
-            <p>Open the web app in seconds, download on iOS or Android, or launch your free gym workspace and public page today.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <a class="btn btn-primary" href="https://app.igniteclub.novoraft.com/">Open Web App</a>
-            <a class="btn" style="background:#1c1c22;color:#f6f4f0;border:1px solid #303038" href="https://app.igniteclub.novoraft.com/admin/">Enroll Your Gym Free</a>
-          </div>
+    <section class="wk-band" id="get-app" style="padding:0">
+      <div class="wrap wk-close">
+        <h2>Free. No account. Start with tonight&rsquo;s dinner.</h2>
+        <div class="wk-close-actions">
+          <a class="wk-btn" href="https://app.igniteclub.novoraft.com/">Open the web app</a>
+          <a class="wk-link-u" href="https://apps.apple.com/app/id6786595576">App Store</a>
+          <a class="wk-link-u" href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness">Google Play</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="wk-footer">
     <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <a class="brand" href="/">
-            <span class="brand-mark" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.5-2.5 5-2.5 8a4.5 4.5 0 0 0 9 0c0-2-1-4-2.5-5.5C15 8 13.5 9 12 3Z"/><path d="M12 12c-1 1-1.5 2-1.5 3a2.5 2.5 0 0 0 5 0c0-1.5-1-2.5-3.5-3Z"/></svg>
-            </span>
-            <span>Ignite Club</span>
-          </a>
-          <p style="margin-top:10px;max-width:280px">All Black (Ember Ink) &amp; Clean white fitness tracking, coaching copilot, and free gym software.</p>
-        </div>
-        <div>
-          <h4>Platform</h4>
-          <ul>
-            <li><a href="https://app.igniteclub.novoraft.com/">Member Web App</a></li>
-            <li><a href="https://app.igniteclub.novoraft.com/coach-portal/">Coach Portal</a></li>
-            <li><a href="https://app.igniteclub.novoraft.com/admin/">Gym Admin Portal</a></li>
-            <li><a href="https://app.igniteclub.novoraft.com/gyms/">Gym Directory</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Guides</h4>
-          <ul>
-            <li><a href="/free-gym-management-software/">Free Gym Software</a></li>
-            <li><a href="/indian-food-calorie-tracker/">Indian Food Tracker</a></li>
-            <li><a href="/free-calorie-tracker/">Calorie &amp; Macro Tracker</a></li>
-            <li><a href="/gym-workout-tracker/">Gym Workout Tracker</a></li>
-            <li><a href="/micronutrient-tracker/">Micronutrient Tracker</a></li>
-            <li><a href="/ai-fitness-coach/">AI Fitness Coach</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Legal &amp; Support</h4>
-          <ul>
-            <li><a href="/privacy.html">Privacy Policy</a></li>
-            <li><a href="/support.html">Support &amp; FAQ</a></li>
-            <li><a href="https://app.igniteclub.novoraft.com/terms/">Terms of Service</a></li>
-            <li><a href="https://app.igniteclub.novoraft.com/delete-account/">Delete Account</a></li>
-            <li><a href="mailto:igniteclub@welqa.com">igniteclub@welqa.com</a></li>
-          </ul>
-        </div>
+      <div class="wk-foot-row">
+        <span>Ignite Club · igniteclub.novoraft.com</span>
+        <span>Calories · Macros · Workouts · Coach Novo</span>
+        <span>iOS · Android · Web</span>
       </div>
-      <div class="foot-bottom">
-        <span>© 2026 Ignite Club · General wellness &amp; gym operations software, not medical advice.</span>
-        <span>
-          <a href="https://apps.apple.com/app/id6786595576">iOS</a> ·
-          <a href="https://play.google.com/store/apps/details?id=com.igniteclub.fitness">Android</a> ·
-          <a href="https://app.igniteclub.novoraft.com/">Web</a>
-        </span>
+      <div class="wk-foot-links">
+        <a href="/free-gym-management-software/">Free Gym Software</a>
+        <a href="/free-calorie-tracker/">Free Calorie Tracker</a>
+        <a href="/indian-food-calorie-tracker/">Indian Food Tracker</a>
+        <a href="/micronutrient-tracker/">Micronutrient Tracker</a>
+        <a href="/gym-workout-tracker/">Workout Tracker</a>
+        <a href="/ai-fitness-coach/">AI Fitness Coach</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support.html">Support</a>
+        <a href="mailto:igniteclub@welqa.com">igniteclub@welqa.com</a>
       </div>
     </div>
   </footer>
 
+  <div class="wk-toast" id="wkToast" role="status" aria-live="polite"></div>
+
   <script>
-    (function(){
-      var root = document.documentElement;
-      var btn = document.getElementById("themeToggle");
-      var icon = document.getElementById("themeIcon");
-      var text = document.getElementById("themeText");
-      function sync(){
-        var light = root.classList.contains("light");
-        if (icon) icon.textContent = light ? "☾" : "☀";
-        if (text) text.textContent = light ? "All Black" : "Clean white";
+    (function () {
+      var TARGETS = { kcal: 1840, pro: 130, carb: 210 };
+      var CIRC = 2 * Math.PI * 35;
+
+      var FOODS = [
+        { name: "Poha", unit: "1 bowl", kcal: 210, pro: 5, carb: 36 },
+        { name: "Roti (whole wheat)", unit: "1 roti", kcal: 120, pro: 4, carb: 22 },
+        { name: "Toor dal", unit: "1 katori", kcal: 180, pro: 9, carb: 26 },
+        { name: "Paneer bhurji", unit: "1 bowl", kcal: 290, pro: 17, carb: 8 },
+        { name: "Rajma chawal", unit: "1 bowl", kcal: 340, pro: 12, carb: 56 },
+        { name: "Idli with sambar", unit: "2 pieces", kcal: 220, pro: 7, carb: 42 },
+        { name: "Masala dosa", unit: "1 dosa", kcal: 310, pro: 6, carb: 46 },
+        { name: "Boiled eggs", unit: "2 eggs", kcal: 140, pro: 12, carb: 1 },
+        { name: "Curd (dahi)", unit: "1 katori", kcal: 95, pro: 5, carb: 6 },
+        { name: "Masala chai", unit: "1 cup", kcal: 65, pro: 2, carb: 8 },
+        { name: "Chicken breast grilled", unit: "150 g", kcal: 248, pro: 46, carb: 0 },
+        { name: "Hyderabadi biryani", unit: "1 plate", kcal: 460, pro: 20, carb: 58 },
+        { name: "Chole masala", unit: "1 katori", kcal: 220, pro: 9, carb: 30 },
+        { name: "Upma", unit: "1 bowl", kcal: 195, pro: 5, carb: 31 },
+        { name: "Moong sprouts salad", unit: "1 bowl", kcal: 135, pro: 10, carb: 20 },
+        { name: "Banana", unit: "1 medium", kcal: 105, pro: 1, carb: 27 },
+        { name: "Oats with milk", unit: "1 bowl", kcal: 260, pro: 11, carb: 38 },
+        { name: "Aloo paratha", unit: "1 paratha", kcal: 280, pro: 6, carb: 38 },
+        { name: "Palak paneer", unit: "1 katori", kcal: 240, pro: 14, carb: 10 },
+        { name: "Greek yogurt", unit: "1 bowl", kcal: 120, pro: 15, carb: 7 },
+        { name: "Whey protein scoop", unit: "1 scoop", kcal: 120, pro: 24, carb: 3 },
+        { name: "Roasted chana", unit: "1 handful", kcal: 110, pro: 6, carb: 17 }
+      ];
+
+      var DAYS = [
+        { k: "M", label: "Mon 22 Dec · 16-day streak", steps: 8420, items: [
+          { name: "Idli with sambar", unit: "2 pieces", kcal: 220, pro: 7, carb: 42 },
+          { name: "Rajma chawal", unit: "1 bowl", kcal: 340, pro: 12, carb: 56 },
+          { name: "Boiled eggs", unit: "2 eggs", kcal: 140, pro: 12, carb: 1 }
+        ]},
+        { k: "T", label: "Tue 23 Dec · 17-day streak", steps: 10150, items: [
+          { name: "Oats with milk", unit: "1 bowl", kcal: 260, pro: 11, carb: 38 },
+          { name: "Dal tadka", unit: "1 katori", kcal: 180, pro: 9, carb: 26 },
+          { name: "Roti", unit: "2 roti", kcal: 240, pro: 8, carb: 44 },
+          { name: "Curd (dahi)", unit: "1 katori", kcal: 95, pro: 5, carb: 6 }
+        ]},
+        { k: "W", label: "Wed 24 Dec · 18-day streak", steps: 9200, items: [
+          { name: "Poha", unit: "1 bowl", kcal: 210, pro: 5, carb: 36 },
+          { name: "Roti", unit: "1 roti", kcal: 120, pro: 4, carb: 22 },
+          { name: "Dal", unit: "1 katori", kcal: 180, pro: 9, carb: 26 },
+          { name: "Paneer bhurji", unit: "1 bowl", kcal: 290, pro: 17, carb: 8 }
+        ]},
+        { k: "T", label: "Thu 25 Dec · 19-day streak", steps: 7600, items: [
+          { name: "Upma", unit: "1 bowl", kcal: 195, pro: 5, carb: 31 },
+          { name: "Chole masala", unit: "1 katori", kcal: 220, pro: 9, carb: 30 },
+          { name: "Whey protein scoop", unit: "1 scoop", kcal: 120, pro: 24, carb: 3 }
+        ]},
+        { k: "F", label: "Fri 26 Dec · 20-day streak", steps: 8950, items: [
+          { name: "Masala dosa", unit: "1 dosa", kcal: 310, pro: 6, carb: 46 },
+          { name: "Chicken breast grilled", unit: "150 g", kcal: 248, pro: 46, carb: 0 }
+        ]},
+        { k: "S", label: "Sat 27 Dec · 21-day streak", steps: 11200, items: [
+          { name: "Aloo paratha", unit: "1 paratha", kcal: 280, pro: 6, carb: 38 },
+          { name: "Curd (dahi)", unit: "1 katori", kcal: 95, pro: 5, carb: 6 },
+          { name: "Palak paneer", unit: "1 katori", kcal: 240, pro: 14, carb: 10 }
+        ]},
+        { k: "S", label: "Sun 28 Dec · 22-day streak", steps: 6400, items: [
+          { name: "Poha", unit: "1 bowl", kcal: 210, pro: 5, carb: 36 },
+          { name: "Moong sprouts salad", unit: "1 bowl", kcal: 135, pro: 10, carb: 20 }
+        ]}
+      ];
+
+      var dayIdx = 2;
+      var toastTimer = null;
+      var dayPillsEl = document.getElementById("dayPills");
+      var mealListEl = document.getElementById("mealList");
+      var plateMetaEl = document.getElementById("plateMeta");
+      var searchInput = document.getElementById("foodSearch");
+      var resultsEl = document.getElementById("foodResults");
+      var toastEl = document.getElementById("wkToast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
       }
-      sync();
-      if (btn) btn.addEventListener("click", function(){
-        var isLight = root.classList.toggle("light");
-        try { localStorage.setItem("ignite-site-theme", isLight ? "light" : "dark"); } catch(e){}
-        sync();
+
+      function setRing(id, val, target) {
+        var pct = Math.min(1, Math.max(0, val / target));
+        document.getElementById(id).setAttribute("stroke-dasharray", (CIRC * pct).toFixed(1) + " " + CIRC.toFixed(1));
+      }
+
+      function renderPlate() {
+        var day = DAYS[dayIdx];
+        plateMetaEl.textContent = day.label;
+
+        dayPillsEl.innerHTML = "";
+        DAYS.forEach(function (d, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "day-btn" + (i === dayIdx ? " active" : "");
+          b.textContent = d.k;
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-selected", i === dayIdx ? "true" : "false");
+          b.onclick = function () { dayIdx = i; renderPlate(); };
+          dayPillsEl.appendChild(b);
+        });
+
+        var totals = day.items.reduce(function (acc, it) {
+          return { kcal: acc.kcal + it.kcal, pro: acc.pro + it.pro, carb: acc.carb + it.carb };
+        }, { kcal: 0, pro: 0, carb: 0 });
+
+        document.getElementById("ringKcalVal").textContent = totals.kcal.toLocaleString();
+        document.getElementById("ringProVal").textContent = totals.pro;
+        document.getElementById("ringCarbVal").textContent = totals.carb;
+        setRing("ringKcalArc", totals.kcal, TARGETS.kcal);
+        setRing("ringProArc", totals.pro, TARGETS.pro);
+        setRing("ringCarbArc", totals.carb, TARGETS.carb);
+
+        document.getElementById("footProLeft").textContent = Math.max(0, TARGETS.pro - totals.pro) + " g";
+        document.getElementById("footKcalLeft").textContent = Math.max(0, TARGETS.kcal - totals.kcal).toLocaleString();
+        document.getElementById("footSteps").textContent = day.steps.toLocaleString();
+
+        mealListEl.innerHTML = "";
+        if (!day.items.length) {
+          mealListEl.innerHTML = '<div class="meal-empty">Nothing logged yet — search a dish to add it.</div>';
+          return;
+        }
+        day.items.forEach(function (it, idx) {
+          var row = document.createElement("div");
+          row.className = "meal-row";
+          row.innerHTML =
+            '<div><div class="meal-name"></div><div class="meal-unit"></div></div>' +
+            '<div class="meal-right"><span class="meal-kcal"></span><button type="button" class="meal-del" aria-label="Remove item">&times;</button></div>';
+          row.querySelector(".meal-name").textContent = it.name;
+          row.querySelector(".meal-unit").textContent = it.unit;
+          row.querySelector(".meal-kcal").textContent = it.kcal + " kcal";
+          row.querySelector(".meal-del").onclick = function () {
+            day.items.splice(idx, 1);
+            renderPlate();
+            showToast("Removed " + it.name);
+          };
+          mealListEl.appendChild(row);
+        });
+      }
+
+      function renderResults(q) {
+        var term = q.trim().toLowerCase();
+        var matches = term
+          ? FOODS.filter(function (f) { return f.name.toLowerCase().indexOf(term) !== -1 || f.unit.toLowerCase().indexOf(term) !== -1; })
+          : [];
+        if (!term || !matches.length) {
+          resultsEl.classList.remove("open");
+          resultsEl.innerHTML = "";
+          return;
+        }
+        resultsEl.innerHTML = "";
+        matches.slice(0, 6).forEach(function (f) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "wk-res-row";
+          b.setAttribute("role", "option");
+          b.innerHTML =
+            '<div><div class="wk-res-name"></div><div class="wk-res-meta"></div></div>' +
+            '<div class="wk-res-right"><span class="wk-res-kcal"></span><span class="wk-add-dot">+</span></div>';
+          b.querySelector(".wk-res-name").textContent = f.name;
+          b.querySelector(".wk-res-meta").textContent = f.unit + " · " + f.pro + " g protein";
+          b.querySelector(".wk-res-kcal").textContent = f.kcal + " kcal";
+          b.onclick = function () {
+            DAYS[dayIdx].items.push({ name: f.name, unit: f.unit, kcal: f.kcal, pro: f.pro, carb: f.carb });
+            searchInput.value = "";
+            resultsEl.classList.remove("open");
+            renderPlate();
+            showToast("Added " + f.name + " · +" + f.kcal + " kcal");
+          };
+          resultsEl.appendChild(b);
+        });
+        resultsEl.classList.add("open");
+      }
+
+      searchInput.addEventListener("input", function (e) { renderResults(e.target.value); });
+      document.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape") {
+          resultsEl.classList.remove("open");
+        }
+      });
+      document.addEventListener("click", function (e) {
+        if (!document.getElementById("searchWrap").contains(e.target)) {
+          resultsEl.classList.remove("open");
+        }
       });
 
-      var tabs = document.querySelectorAll(".preview-tab");
-      var panes = document.querySelectorAll(".mock-pane");
-      tabs.forEach(function(tab){
-        tab.addEventListener("click", function(){
-          var target = tab.getAttribute("data-tab");
-          tabs.forEach(function(t){
-            var on = t === tab;
-            t.classList.toggle("active", on);
-            t.setAttribute("aria-selected", on ? "true" : "false");
-          });
-          panes.forEach(function(p){
-            p.classList.toggle("active", p.getAttribute("data-pane") === target);
-          });
-        });
+      var toggleNovo = document.getElementById("toggleNovo");
+      var toggleShare = document.getElementById("toggleShare");
+      var shareRow = document.getElementById("shareRow");
+      var novoChat = document.getElementById("novoChat");
+
+      function syncNovo() {
+        var on = toggleNovo.getAttribute("aria-checked") === "true";
+        var sharing = toggleShare.getAttribute("aria-checked") === "true";
+        toggleShare.disabled = !on;
+        shareRow.classList.toggle("dimmed", !on);
+        novoChat.classList.toggle("off", !on || !sharing);
+      }
+      toggleNovo.addEventListener("click", function () {
+        var next = toggleNovo.getAttribute("aria-checked") !== "true";
+        toggleNovo.setAttribute("aria-checked", next ? "true" : "false");
+        syncNovo();
       });
+      toggleShare.addEventListener("click", function () {
+        if (toggleShare.disabled) return;
+        var next = toggleShare.getAttribute("aria-checked") !== "true";
+        toggleShare.setAttribute("aria-checked", next ? "true" : "false");
+        syncNovo();
+      });
+
+      renderPlate();
+      syncNovo();
     })();
   </script>
 </body>
